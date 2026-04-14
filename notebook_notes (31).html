@@ -1,0 +1,1820 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notebook Notes</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bad+Script&display=swap" rel="stylesheet">
+  <style>
+    body { background-color: white; margin: 0; padding: 2rem; font-family: "Bad Script", cursive; font-style: normal; }
+    .notebook-container { background-color: white; position: relative; min-height: 100vh; padding-left: 2rem; padding-right: 2rem; padding-top: 32px; padding-bottom: 64px; font-family: "Bad Script", cursive; font-style: normal; box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1); max-width: 850px; margin: 0 auto; border-radius: 8px; border: 1px solid rgba(0, 0, 0, 0.05); }
+    .notebook-container::before { display: none; }
+    .notebook-content { position: relative; z-index: 1; outline: none; }
+    .notebook-content, .notebook-content * { font-family: "Bad Script", cursive !important; font-style: normal !important; }
+    .notebook-content h1, .notebook-content h2, .notebook-content h3, .notebook-content h4, .notebook-content p, .notebook-content ul, .notebook-content ol, .notebook-content li, .notebook-content div { margin: 0; padding: 0; line-height: 1.5; }
+    .notebook-content h1 { font-size: 32px; font-weight: 700; margin-bottom: 32px; }
+    .notebook-content h2 { font-size: 28px; font-weight: 600; margin-bottom: 32px; }
+    .notebook-content h3 { font-size: 24px; font-weight: 600; }
+    .notebook-content ul { list-style-type: none; margin-left: 32px; margin-bottom: 32px; }
+    .notebook-content ul li { position: relative; }
+    .notebook-content ul li::before { content: '✿'; position: absolute; left: -1.5rem; font-size: 1.2rem; }
+    .notebook-content ul li:nth-child(5n+1)::before { color: #d946ef; }
+    .notebook-content ul li:nth-child(5n+2)::before { color: #3b82f6; }
+    .notebook-content ul li:nth-child(5n+3)::before { color: #10b981; }
+    .notebook-content ul li:nth-child(5n+4)::before { color: #f59e0b; }
+    .notebook-content ul li:nth-child(5n+5)::before { color: #ef4444; }
+    .notebook-content ol { margin-left: 32px; margin-bottom: 32px; }
+    .notebook-content ol li { list-style-type: decimal; }
+    .notebook-content p { margin-bottom: 32px; }
+    .notebook-content .topic-heading { display: inline; text-decoration: underline; text-decoration-style: dashed; text-underline-offset: 6px; text-decoration-thickness: 2px; line-height: 1.5; }
+    .notebook-content h2:nth-of-type(5n+1), .notebook-content h3:nth-of-type(5n+1) { color: #1e3a8a; text-decoration-color: #1e3a8a; }
+    .notebook-content h2:nth-of-type(5n+2), .notebook-content h3:nth-of-type(5n+2) { color: #7e22ce; text-decoration-color: #7e22ce; }
+    .notebook-content h2:nth-of-type(5n+3), .notebook-content h3:nth-of-type(5n+3) { color: #047857; text-decoration-color: #047857; }
+    .notebook-content h2:nth-of-type(5n+4), .notebook-content h3:nth-of-type(5n+4) { color: #b45309; text-decoration-color: #b45309; }
+    .notebook-content h2:nth-of-type(5n+5), .notebook-content h3:nth-of-type(5n+5) { color: #be123c; text-decoration-color: #be123c; }
+    .notebook-content .question { color: #991b1b; font-weight: 600; margin-top: 1rem; }
+    .notebook-content .answer { color: #166534; margin-left: 1.5rem; font-style: normal; }
+    .notebook-content mark { background-color: rgba(255, 255, 0, 0.4); border-radius: 2px; padding: 2px 0; color: inherit; }
+    .ink-blue { color: #000080; } .ink-black { color: #1a1a1a; } .ink-red { color: #cc0000; }
+    .notebook-content img, .notebook-content svg { max-width: 100%; height: auto; border-radius: 8px; margin: 16px 0; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); display: block; }
+    .notebook-content table { width: 100%; border-collapse: collapse; margin-bottom: 32px; background-color: rgba(255, 255, 255, 0.5); }
+    .notebook-content th, .notebook-content td { border: 2px solid #1e3a8a; padding: 8px 16px; text-align: left; line-height: 1.5; }
+    .notebook-content th { font-weight: bold; background-color: rgba(30, 58, 138, 0.1); color: #1e3a8a; }
+    .text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+    .text-2xl { font-size: 1.5rem; line-height: 2rem; }
+    .text-3xl { font-size: 1.875rem; line-height: 2.25rem; }
+  </style>
+</head>
+<body>
+  <div class="notebook-container text-2xl ink-blue">
+    <div class="notebook-content">
+      <link href="https://fonts.googleapis.com/css2?family=Bad+Script&amp;family=Segoe+UI:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<style>
+  .notebook-container {
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; 
+    line-height: 1.7; 
+    color: #1e293b; 
+    max-width: 1400px; 
+    margin: auto; 
+    padding: 30px; 
+    background-color: #f8fafc;
+  }
+  /* Global fix for large text overlapping */
+  .notebook-container * {
+    box-sizing: inherit;
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+    word-break: break-word;
+  }
+  /* Heading line-height fix to prevent vertical squishing on large text */
+  .notebook-container h1, 
+  .notebook-container h2, 
+  .notebook-container h3, 
+  .notebook-container h4, 
+  .notebook-container h5, 
+  .notebook-container h6 {
+    line-height: 1.3 !important;
+  }
+  /* Fix sub/sup overlapping surrounding text lines */
+  .notebook-container sup, 
+  .notebook-container sub {
+    line-height: 0;
+    position: relative;
+    vertical-align: baseline;
+  }
+  .notebook-container sup { top: -0.4em; }
+  .notebook-container sub { bottom: -0.25em; }
+  
+  /* Responsive Tables to prevent horizontal overlap when text is large */
+  .table-responsive {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin: 20px 0;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    border-radius: 8px;
+    background: white;
+  }
+  .notebook-container table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 600px; /* Forces scroll on small screens instead of squishing/overlapping text */
+  }
+  .notebook-container th, 
+  .notebook-container td {
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    line-height: 1.5;
+  }
+  
+  /* Media and SVG scaling */
+  .notebook-container img, 
+  .notebook-container svg {
+    max-width: 100%;
+    height: auto !important;
+    display: block;
+    margin: 0 auto;
+  }
+
+  /* Question and Answer box responsiveness */
+  .question, .answer {
+    overflow-x: auto;
+  }
+
+  @media (max-width: 768px) {
+    .notebook-container { padding: 15px; }
+    .notebook-container h1 { font-size: 2.2em !important; padding: 20px !important; }
+    .notebook-container h2.topic-heading { font-size: 1.5em !important; padding: 15px !important; }
+  }
+</style>
+
+<div class="notebook-container">
+
+  <h1 style="text-align: center; font-size: 3.5em; color: #ffffff; background: linear-gradient(135deg, #1e3a8a, #9333ea, #ec4899); padding: 30px; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.2); text-transform: uppercase; letter-spacing: 2px; font-family: 'Segoe UI', sans-serif;">Acids, Bases and Salts - Advanced Study Notes</h1>
+  
+  <p style="font-size: 1.4em; text-align: center; color: #475569; font-style: italic; margin-bottom: 40px; font-family: 'Bad Script', cursive;">"Life is a mixture of Acids and Bases to make it Neutral" - 100% Exhaustive &amp; Comprehensive Guide</p>
+
+  <!-- TOPIC 1 -->
+  <h2 class="topic-heading" style="background: linear-gradient(90deg, #2563eb, #06b6d4); color: white; padding: 18px 25px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); margin-top: 50px;">TOPIC 1: INTRODUCTION, ACIDS, BASES, AND INDICATORS</h2>
+  
+  <div style="background: white; padding: 25px; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); margin-bottom: 30px;">
+    <h3 style="color: #2563eb; border-bottom: 2px solid #bfdbfe; padding-bottom: 8px;">1.1 Definitions and Basic Properties</h3>
+    <ul style="font-size: 1.1em;">
+      <li><span style="color: #dc2626; font-weight: bold;">Acids:</span> The word 'Acid' comes from the Latin word <em>'Acidus'</em> or <em>'Acere'</em> which means sour. Acids are substances that generally have a watery touch and a sour taste. They turn <span style="color: #2563eb; font-weight: bold;">blue litmus paper red</span>. Aqueous solutions of acids conduct electricity.</li>
+      <li><span style="color: #059669; font-weight: bold;">Bases:</span> Substances which have a bitter taste and a soapy/slippery touch. They change <span style="color: #dc2626; font-weight: bold;">red litmus solution to blue</span>. Soluble bases are known as <span style="color: #7c3aed; font-weight: bold;">alkalies</span>. Aqueous solutions of bases are also good conductors of electricity.</li>
+    </ul>
+
+    <div style="background: #fffbeb; padding: 20px; border-left: 5px solid #f59e0b; border-radius: 8px; margin: 25px 0;">
+      <h4 style="margin-top: 0; color: #b45309; font-size: 1.2em;">Advanced Concept: Theories of Acids and Bases</h4>
+      <p>To fully understand acids and bases beyond the basic definition, scientists proposed three major theories:</p>
+      
+      <div class="table-responsive" style="box-shadow: none; margin-top: 15px;">
+        <table>
+          <thead>
+            <tr style="background: #fef3c7;">
+              <th style="border-color: #fcd34d;">Theory</th>
+              <th style="border-color: #fcd34d;">Acid Definition</th>
+              <th style="border-color: #fcd34d;">Base Definition</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style="border-color: #fcd34d; font-weight: bold;">1. Arrhenius Theory</td>
+              <td style="border-color: #fcd34d;">Substance that yields H<sup>+</sup> (hydrogen ions) in aqueous solution.</td>
+              <td style="border-color: #fcd34d;">Substance that yields OH<sup>-</sup> (hydroxide ions) in aqueous solution.</td>
+            </tr>
+            <tr>
+              <td style="border-color: #fcd34d; font-weight: bold;">2. Brønsted-Lowry Theory</td>
+              <td style="border-color: #fcd34d;"><strong>Proton (H<sup>+</sup>) Donor</strong></td>
+              <td style="border-color: #fcd34d;"><strong>Proton (H<sup>+</sup>) Acceptor</strong></td>
+            </tr>
+            <tr>
+              <td style="border-color: #fcd34d; font-weight: bold;">3. Lewis Theory</td>
+              <td style="border-color: #fcd34d;"><strong>Electron Pair Acceptor</strong> (Electrophile)</td>
+              <td style="border-color: #fcd34d;"><strong>Electron Pair Donor</strong> (Nucleophile)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <h3 style="color: #2563eb; border-bottom: 2px solid #bfdbfe; padding-bottom: 8px; margin-top: 30px;">1.2 Comprehensive Comparison: Acids vs Bases</h3>
+    <div class="table-responsive">
+      <table style="font-size: 1.05em; text-align: left;">
+        <thead>
+          <tr style="background: linear-gradient(90deg, #dc2626, #2563eb); color: white;">
+            <th style="width: 25%;">Property</th>
+            <th style="width: 37.5%;">Acids</th>
+            <th style="width: 37.5%;">Bases</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="background-color: #f8fafc;"><td style="font-weight: bold;">Taste</td><td>Sour</td><td>Bitter</td></tr>
+          <tr><td style="font-weight: bold;">Touch</td><td>Watery, corrosive on skin</td><td>Soapy, slippery to touch</td></tr>
+          <tr style="background-color: #f8fafc;"><td style="font-weight: bold;">Litmus Test</td><td style="color: #dc2626; font-weight: bold;">Turns Blue Litmus Red</td><td style="color: #2563eb; font-weight: bold;">Turns Red Litmus Blue</td></tr>
+          <tr><td style="font-weight: bold;">Phenolphthalein</td><td>Remains Colourless</td><td style="color: #ec4899; font-weight: bold;">Turns Pink</td></tr>
+          <tr style="background-color: #f8fafc;"><td style="font-weight: bold;">Ions in Solution</td><td>Releases H<sup>+</sup> / H<sub>3</sub>O<sup>+</sup> ions</td><td>Releases OH<sup>-</sup> ions</td></tr>
+          <tr><td style="font-weight: bold;">pH Range</td><td>0 to less than 7</td><td>Greater than 7 to 14</td></tr>
+          <tr style="background-color: #f8fafc;"><td style="font-weight: bold;">Reaction with Metals</td><td>Reacts with active metals to give H<sub>2</sub> gas</td><td>Only strong bases react with specific metals (Zn, Al, Pb) to give H<sub>2</sub> gas</td></tr>
+          <tr><td style="font-weight: bold;">Examples</td><td>HCl, H<sub>2</sub>SO<sub>4</sub>, Citric Acid</td><td>NaOH, KOH, Ca(OH)<sub>2</sub></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="color: #2563eb; border-bottom: 2px solid #bfdbfe; padding-bottom: 8px; margin-top: 30px;">1.3 Types of Acids (Based on Origin)</h3>
+    <div class="table-responsive">
+      <table style="font-size: 1.05em; text-align: left;">
+        <thead>
+          <tr style="background-color: #3b82f6; color: white;">
+            <th>Type of Acid</th>
+            <th>Definition</th>
+            <th>Examples &amp; Sources</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="background-color: #eff6ff;">
+            <td style="font-weight: bold; color: #1d4ed8;">Mineral Acids (Inorganic/Synthetic)</td>
+            <td>Acids obtained from rocks and minerals of the earth. Generally strong.</td>
+            <td>
+              <ul style="padding-left: 20px; margin: 0;">
+                <li><strong>Hydrochloric acid (HCl):</strong> Used in purification of NaCl, aqua regia (3:1 ratio with HNO<sub>3</sub>).</li>
+                <li><strong>Sulphuric acid (H<sub>2</sub>SO<sub>4</sub>):</strong> King of Chemicals. Used in car batteries, paints, plastics.</li>
+                <li><strong>Nitric acid (HNO<sub>3</sub>):</strong> Used in explosives (TNT), fertilizers.</li>
+                <li><strong>Phosphoric acid (H<sub>3</sub>PO<sub>4</sub>):</strong> Fertilizers, antirust paints.</li>
+                <li><strong>Carbonic acid (H<sub>2</sub>CO<sub>3</sub>):</strong> Soft drinks. <em>(Exception: It is a weak mineral acid)</em>.</li>
+              </ul>
+            </td>
+          </tr>
+          <tr>
+            <td style="font-weight: bold; color: #15803d;">Organic Acids (Natural)</td>
+            <td>Acids present in plant materials and animals. Naturally occurring weak acids.</td>
+            <td>
+              <div class="table-responsive" style="margin: 0; box-shadow: none;">
+                <table style="min-width: 100%;">
+                  <tbody><tr><td style="border-color: #94a3b8; padding: 8px;"><strong>Lactic acid:</strong> Sour milk (curd)</td><td style="border-color: #94a3b8; padding: 8px;"><strong>Acetic acid:</strong> Vinegar</td></tr>
+                  <tr><td style="border-color: #94a3b8; padding: 8px;"><strong>Citric acid:</strong> Orange, Lemon</td><td style="border-color: #94a3b8; padding: 8px;"><strong>Oxalic acid:</strong> Tomato, Spinach, Guava</td></tr>
+                  <tr><td style="border-color: #94a3b8; padding: 8px;"><strong>Tartaric acid:</strong> Tamarind, Grapes, Unripe Mangoes</td><td style="border-color: #94a3b8; padding: 8px;"><strong>Methanoic/Formic acid:</strong> Ant/Bee sting, Nettle sting</td></tr>
+                  <tr><td style="border-color: #94a3b8; padding: 8px;"><strong>Malic acid:</strong> Apple</td><td style="border-color: #94a3b8; padding: 8px;"><strong>Uric acid:</strong> Urine</td></tr>
+                  <tr><td style="border-color: #94a3b8; padding: 8px;"><strong>Ascorbic Acid:</strong> Amla, Citrus Fruits (Vitamin C)</td><td style="border-color: #94a3b8; padding: 8px;"><strong>Tannic acid:</strong> Tea</td></tr>
+                </tbody></table>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    
+    <h3 style="color: #2563eb; border-bottom: 2px solid #bfdbfe; padding-bottom: 8px; margin-top: 30px;">1.4 Common Uses of Everyday Acids and Bases</h3>
+    <div class="table-responsive">
+      <table style="font-size: 1.05em; text-align: left;">
+        <thead>
+          <tr style="background-color: #64748b; color: white;">
+            <th>Chemical Name</th>
+            <th>Common Uses</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="font-weight: bold; background: #f8fafc;">Hydrochloric Acid (HCl)</td>
+            <td>Cleaning boilers, descaling sinks, making aqua regia, cleaning steel prior to galvanizing.</td>
+          </tr>
+          <tr>
+            <td style="font-weight: bold;">Sulphuric Acid (H<sub>2</sub>SO<sub>4</sub>)</td>
+            <td>Lead-acid car batteries, manufacturing fertilizers (superphosphate), petroleum refining, making dyes and explosives.</td>
+          </tr>
+          <tr>
+            <td style="font-weight: bold; background: #f8fafc;">Nitric Acid (HNO<sub>3</sub>)</td>
+            <td>Manufacturing fertilizers (ammonium nitrate), explosives (TNT, nitroglycerin), purification of gold and silver.</td>
+          </tr>
+          <tr>
+            <td style="font-weight: bold;">Sodium Hydroxide (NaOH)</td>
+            <td>Manufacturing soap, detergents, paper, artificial silk (rayon), and degreasing metals.</td>
+          </tr>
+          <tr>
+            <td style="font-weight: bold; background: #f8fafc;">Calcium Hydroxide (Ca(OH)<sub>2</sub>)</td>
+            <td>White-washing buildings, manufacturing bleaching powder, neutralizing acidic soils (slaked lime).</td>
+          </tr>
+          <tr>
+            <td style="font-weight: bold;">Magnesium Hydroxide (Mg(OH)<sub>2</sub>)</td>
+            <td>Used as an antacid (Milk of Magnesia) to neutralize excess stomach acid.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="color: #2563eb; border-bottom: 2px solid #bfdbfe; padding-bottom: 8px; margin-top: 30px;">1.5 Indicators</h3>
+    <p>An acid-base indicator is a dye or a mixture of dyes which assumes different colours in different mediums (acidic, basic, or neutral). They indicate the presence of an acid or base.</p>
+    
+    <div class="table-responsive">
+      <table style="text-align: center;">
+        <thead>
+          <tr style="background-color: #6366f1; color: white;">
+            <th>Indicator Type</th>
+            <th>Indicator Name</th>
+            <th>Original Colour</th>
+            <th style="background-color: #ef4444;">Colour in Acid</th>
+            <th style="background-color: #3b82f6;">Colour in Base</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td rowspan="4" style="font-weight: bold; background-color: #f8fafc;">Natural Indicators<br>(Derived from plants)</td>
+            <td>Litmus (from Lichen)</td>
+            <td>Purple</td>
+            <td style="color: red; font-weight: bold;">Red</td>
+            <td style="color: blue; font-weight: bold;">Blue</td>
+          </tr>
+          <tr>
+            <td>Turmeric</td>
+            <td>Yellow</td>
+            <td style="color: #ca8a04; font-weight: bold;">No change (Yellow)</td>
+            <td style="color: #991b1b; font-weight: bold;">Reddish-brown</td>
+          </tr>
+          <tr>
+            <td>Red Cabbage Juice</td>
+            <td>Purple</td>
+            <td style="color: red; font-weight: bold;">Reddish</td>
+            <td style="color: green; font-weight: bold;">Greenish/Yellow</td>
+          </tr>
+          <tr>
+            <td>Flowers (Hydrangea, Petunia, Geranium)</td>
+            <td>Varies</td>
+            <td>Varies (Hydrangea is blue)</td>
+            <td style="color: #ec4899;">Hydrangea turns pink</td>
+            <td style="color: green; font-weight: bold;">Green</td>
+          </tr>
+          <tr>
+            <td rowspan="2" style="font-weight: bold; background-color: #f1f5f9;">Synthetic Indicators<br>(Synthesized in lab)</td>
+            <td>Phenolphthalein</td>
+            <td>Colourless</td>
+            <td style="color: gray;">Colourless</td>
+            <td style="color: #ec4899; font-weight: bold;">Pink / Magenta</td>
+          </tr>
+          <tr>
+            <td>Methyl Orange</td>
+            <td>Orange</td>
+            <td style="color: red; font-weight: bold;">Red</td>
+            <td style="color: #eab308; font-weight: bold;">Yellow</td>
+          </tr>
+          <tr>
+            <td rowspan="3" style="font-weight: bold; background-color: #f8fafc;">Olfactory Indicators<br>(Smell changes)</td>
+            <td>Onion (Paste/Juice)</td>
+            <td>Characteristic smell</td>
+            <td style="color: green;">Smell retained</td>
+            <td style="color: red;">Smell destroyed/vanishes</td>
+          </tr>
+          <tr>
+            <td>Vanilla Extract</td>
+            <td>Pleasant smell</td>
+            <td style="color: green;">Smell retained</td>
+            <td style="color: red;">Smell destroyed/vanishes</td>
+          </tr>
+          <tr>
+            <td>Clove Oil</td>
+            <td>Characteristic smell</td>
+            <td style="color: green;">Smell retained</td>
+            <td style="color: red;">Smell destroyed/vanishes</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div style="text-align: center; margin: 20px 0;">
+       <img src="https://picsum.photos/seed/chemistrylab1/800/400" alt="Chemistry Lab Indicators" referrerpolicy="no-referrer" style="border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.2);">
+    </div>
+  </div>
+
+  <h3 style="color: #1e3a8a; border-left: 5px solid #3b82f6; padding-left: 10px; background: #e0e7ff; padding: 10px; border-radius: 4px;">Questions &amp; Answers on Topic 1</h3>
+
+  <div class="question" style="background: #f8fafc; border-left: 5px solid #3b82f6; padding: 15px; margin: 15px 0; border-radius: 4px;">
+    <strong>Q1a (NCERT Text Question): You have been provided with three test tubes. One of them contains distilled water and the other two contain an acidic solution and a basic solution, respectively. If you are given only red litmus paper, how will you identify the contents of each test tube?</strong>
+    
+    <div style="text-align: center; margin: 20px 0;">
+      <!-- SVG Diagram for 3 Test Tubes -->
+      <svg width="400" height="200" viewBox="0 0 400 200" xmlns="http://www.w3.org/2000/svg">
+        <!-- Test Tube 1 -->
+        <rect x="70" y="40" width="30" height="120" fill="#e2e8f0" stroke="#333" stroke-width="2" rx="15"></rect>
+        <rect x="71" y="90" width="28" height="68" fill="#f8fafc" rx="10"></rect>
+        <text x="85" y="180" font-family="Arial" font-weight="bold" font-size="14px" text-anchor="middle">A</text>
+        <!-- Test Tube 2 -->
+        <rect x="185" y="40" width="30" height="120" fill="#e2e8f0" stroke="#333" stroke-width="2" rx="15"></rect>
+        <rect x="186" y="90" width="28" height="68" fill="#f8fafc" rx="10"></rect>
+        <text x="200" y="180" font-family="Arial" font-weight="bold" font-size="14px" text-anchor="middle">B</text>
+        <!-- Test Tube 3 -->
+        <rect x="300" y="40" width="30" height="120" fill="#e2e8f0" stroke="#333" stroke-width="2" rx="15"></rect>
+        <rect x="301" y="90" width="28" height="68" fill="#f8fafc" rx="10"></rect>
+        <text x="315" y="180" font-family="Arial" font-weight="bold" font-size="14px" text-anchor="middle">C</text>
+        <!-- Red Litmus Paper -->
+        <rect x="140" y="10" width="120" height="15" fill="#ef4444" stroke="#991b1b" stroke-width="1"></rect>
+        <text x="200" y="22" font-family="Arial" font-size="12px" fill="white" text-anchor="middle">Red Litmus Paper</text>
+      </svg>
+    </div>
+  </div>
+  <div class="answer" style="background: #ecfdf5; border-left: 5px solid #10b981; padding: 15px; margin: 10px 0 25px 0; border-radius: 4px;">
+    <strong>Answer:</strong><br>
+    <strong>Step 1:</strong> Dip the red litmus paper into all three test tubes one by one. The test tube in which the red litmus turns <strong>blue</strong> contains the <strong>basic solution</strong>.<br>
+    <strong>Step 2:</strong> Now we have a blue litmus paper. Dip this blue litmus paper into the remaining two test tubes.<br>
+    <strong>Step 3:</strong> The test tube in which the blue litmus turns <strong>red</strong> again contains the <strong>acidic solution</strong>.<br>
+    <strong>Step 4:</strong> The third test tube, which causes no colour change in the litmus paper, contains <strong>distilled water</strong> (neutral).
+  </div>
+  
+  <div class="question" style="background: #f8fafc; border-left: 5px solid #3b82f6; padding: 15px; margin: 15px 0; border-radius: 4px;">
+    <strong>Q1: What colour do the following indicators turn when added to a base or alkali (such as sodium hydroxide)? (a) methyl orange (b) litmus (c) red cabbage extract</strong>
+  </div>
+  <div class="answer" style="background: #ecfdf5; border-left: 5px solid #10b981; padding: 15px; margin: 10px 0 25px 0; border-radius: 4px;">
+    <strong>Answer:</strong> (a) Yellow (b) Blue (c) Green
+  </div>
+
+  <div class="question" style="background: #f8fafc; border-left: 5px solid #3b82f6; padding: 15px; margin: 15px 0; border-radius: 4px;">
+    <strong>Q2: Name an indicator which is red in acid solution but turns blue in basic solution.</strong>
+  </div>
+  <div class="answer" style="background: #ecfdf5; border-left: 5px solid #10b981; padding: 15px; margin: 10px 0 25px 0; border-radius: 4px;">
+    <strong>Answer:</strong> Litmus.
+  </div>
+
+  <div class="question" style="background: #f8fafc; border-left: 5px solid #3b82f6; padding: 15px; margin: 15px 0; border-radius: 4px;">
+    <strong>Q3: When a solution is added to a cloth strip treated with onion extract, then the smell of onion cannot be detected. State whether the given solution contains an acid or a base.</strong>
+  </div>
+  <div class="answer" style="background: #ecfdf5; border-left: 5px solid #10b981; padding: 15px; margin: 10px 0 25px 0; border-radius: 4px;">
+    <strong>Answer:</strong> Base.
+  </div>
+
+  <div class="question" style="background: #f8fafc; border-left: 5px solid #3b82f6; padding: 15px; margin: 15px 0; border-radius: 4px;">
+    <strong>Q4: A white shirt has a yellow stain of curry. When soap is rubbed on this shirt during washing, the yellow stain turns reddish-brown. On rinsing the shirt with plenty of water, the reddish-brown stain turns yellow again. (a) Name the natural indicator present in curry stain. (b) Explain the changes in colour of this indicator which take place during washing and rinsing the shirt. (c) What is the nature of soap (acidic/basic) as shown by the indicator present in curry stain?</strong>
+  </div>
+  <div class="answer" style="background: #ecfdf5; border-left: 5px solid #10b981; padding: 15px; margin: 10px 0 25px 0; border-radius: 4px;">
+    <strong>Answer:</strong> (a) Turmeric. (b) The yellow stain of curry turns reddish-brown when soap is scrubbed on it because of the fact that soap solution is basic in nature which changes the colour of turmeric in the curry stain to red-brown. This stain turns yellow again when the cloth is rinsed with water because then the basic soap gets removed with water. (c) Basic.
+  </div>
+
+  <div class="question" style="background: #f8fafc; border-left: 5px solid #3b82f6; padding: 15px; margin: 15px 0; border-radius: 4px;">
+    <strong>Q5: Which of the following is not a mineral acid?<br>
+    (a) Hydrochloric acid<br>(b) Citric acid<br>(c) Sulphuric acid<br>(d) Nitric acid</strong>
+  </div>
+  <div class="answer" style="background: #ecfdf5; border-left: 5px solid #10b981; padding: 15px; margin: 10px 0 25px 0; border-radius: 4px;">
+    <strong>Answer:</strong> (b) Citric acid (It is an organic/edible acid).
+  </div>
+
+  <div class="question" style="background: #f8fafc; border-left: 5px solid #3b82f6; padding: 15px; margin: 15px 0; border-radius: 4px;">
+    <strong>Q6: An aqueous solution ‘A’ turns phenolphthalein solution pink. On addition of an aqueous solution ‘B’ to ‘A’, the pink colour disappears. The following statement is true for solution ‘A’ and ‘B’.<br>
+    (a) A is strongly basic and B is a weak base.<br>(b) A is strongly acidic and B is a weak acid.<br>(c) A has pH greater than 7 and B has pH less than 7.<br>(d) A has pH less than 7 and B has pH greater than 7.</strong>
+  </div>
+  <div class="answer" style="background: #ecfdf5; border-left: 5px solid #10b981; padding: 15px; margin: 10px 0 25px 0; border-radius: 4px;">
+    <strong>Answer:</strong> (c) A has pH greater than 7 and B has pH less than 7. (A is basic since phenolphthalein is pink. B neutralizes it, making it colourless, so B is acidic).
+  </div>
+
+  <div class="question" style="background: #f8fafc; border-left: 5px solid #3b82f6; padding: 15px; margin: 15px 0; border-radius: 4px;">
+    <strong>Q7: A blue litmus paper was first dipped in dil. HCl and then in dil. NaOH solution. It was observed that the colour of the litmus paper –<br>
+    (a) changed to red.<br>(b) changed first to red and then to blue.<br>(c) changed blue to colourless.<br>(d) remains blue in both the solutions.</strong>
+  </div>
+  <div class="answer" style="background: #ecfdf5; border-left: 5px solid #10b981; padding: 15px; margin: 10px 0 25px 0; border-radius: 4px;">
+    <strong>Answer:</strong> (b) changed first to red and then to blue. (In acid, blue litmus changes to red; in basic solution, red litmus changes to blue).
+  </div>
+
+  <div class="question" style="background: #f8fafc; border-left: 5px solid #3b82f6; padding: 15px; margin: 15px 0; border-radius: 4px;">
+    <strong>Q7a (Extra): What are olfactory indicators? Give examples. Why are they useful?</strong>
+  </div>
+  <div class="answer" style="background: #ecfdf5; border-left: 5px solid #10b981; padding: 15px; margin: 10px 0 25px 0; border-radius: 4px;">
+    <strong>Answer:</strong> Olfactory indicators are substances whose odour changes in acidic or basic media. Examples include Onion, Vanilla extract, and Clove oil. They are particularly useful for visually impaired students who cannot see the colour changes of traditional indicators like litmus or phenolphthalein.
+  </div>
+
+
+  <!-- TOPIC 2 -->
+  <h2 class="topic-heading" style="background: linear-gradient(90deg, #2563eb, #06b6d4); color: white; padding: 18px 25px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); margin-top: 50px;">TOPIC 2: CHEMICAL PROPERTIES OF ACIDS AND BASES</h2>
+  
+  <div style="background: white; padding: 25px; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); margin-bottom: 30px;">
+    
+    <h3 style="color: #2563eb; border-bottom: 2px solid #bfdbfe; padding-bottom: 8px;">2.0 Visual Summary of Reactions</h3>
+    <div class="table-responsive" style="border: 2px solid #cbd5e1;">
+      <table style="text-align: left; background: #fafafa; border: none; margin: 0;">
+        <tbody>
+          <tr>
+            <td style="font-weight: bold; background: #fee2e2; width: 35%;">Acid + Metal</td>
+            <td style="font-family: monospace; font-size: 1.1em;">→ Salt + Hydrogen Gas (H<sub>2</sub>)</td>
+          </tr>
+          <tr>
+            <td style="font-weight: bold; background: #e0e7ff;">Base + Metal</td>
+            <td style="font-family: monospace; font-size: 1.1em;">→ Salt + Hydrogen Gas (H<sub>2</sub>)</td>
+          </tr>
+          <tr>
+            <td style="font-weight: bold; background: #fee2e2;">Acid + Metal Carbonate/Bicarbonate</td>
+            <td style="font-family: monospace; font-size: 1.1em;">→ Salt + Water + Carbon Dioxide (CO<sub>2</sub>)</td>
+          </tr>
+          <tr>
+            <td style="font-weight: bold; background: #f3e8ff;">Acid + Base (Neutralization)</td>
+            <td style="font-family: monospace; font-size: 1.1em;">→ Salt + Water</td>
+          </tr>
+          <tr>
+            <td style="font-weight: bold; background: #fee2e2;">Acid + Metallic Oxide</td>
+            <td style="font-family: monospace; font-size: 1.1em;">→ Salt + Water</td>
+          </tr>
+          <tr>
+            <td style="font-weight: bold; background: #e0e7ff;">Base + Non-Metallic Oxide</td>
+            <td style="font-family: monospace; font-size: 1.1em;">→ Salt + Water</td>
+          </tr>
+          <tr>
+            <td style="font-weight: bold; background: #fee2e2;">Acid + Metal Sulphite / Bisulphite</td>
+            <td style="font-family: monospace; font-size: 1.1em;">→ Salt + Water + Sulphur Dioxide (SO<sub>2</sub>)</td>
+          </tr>
+          <tr>
+            <td style="font-weight: bold; background: #fee2e2;">Acid + Metal Sulphide</td>
+            <td style="font-family: monospace; font-size: 1.1em;">→ Salt + Hydrogen Sulphide (H<sub>2</sub>S)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="color: #2563eb; border-bottom: 2px solid #bfdbfe; padding-bottom: 8px;">2.1 Reaction of Acids and Bases with Metals</h3>
+    <p>When an acid reacts with an active metal (like Zinc, Magnesium, Aluminium, Iron), it displaces hydrogen from the acid to form a salt and <span style="color: #dc2626; font-weight: bold;">hydrogen gas (H<sub>2</sub>)</span>.</p>
+    <div style="background: #fef2f2; padding: 15px; border-left: 4px solid #ef4444; font-family: monospace; font-size: 1.1em; margin: 10px 0; overflow-x: auto;">
+      Acid + Active Metal → Metal Salt + Hydrogen Gas (H<sub>2</sub>↑)
+    </div>
+    <ul>
+      <li><span style="color: #4f46e5; font-weight: bold;">Example 1:</span> Zn(s) + H<sub>2</sub>SO<sub>4</sub>(dil) → ZnSO<sub>4</sub>(aq) + H<sub>2</sub>(g)↑</li>
+      <li><span style="color: #4f46e5; font-weight: bold;">Example 2:</span> Mg(s) + 2HCl(dil) → MgCl<sub>2</sub>(aq) + H<sub>2</sub>(g)↑</li>
+      <li><span style="color: #4f46e5; font-weight: bold;">Example 3:</span> 2Al(s) + 3H<sub>2</sub>SO<sub>4</sub>(dil) → Al<sub>2</sub>(SO<sub>4</sub>)<sub>3</sub>(aq) + 3H<sub>2</sub>(g)↑</li>
+      <li><span style="color: #4f46e5; font-weight: bold;">Example 4:</span> Fe(s) + 2HCl(dil) → FeCl<sub>2</sub>(aq) + H<sub>2</sub>(g)↑</li>
+    </ul>
+    
+    <div style="background: #fffbeb; padding: 15px; border: 2px dashed #f59e0b; border-radius: 8px; margin: 20px 0;">
+      <h4 style="margin-top: 0; color: #b45309;">Advanced Note: Nitric Acid Exception</h4>
+      <p>Hydrogen gas is generally <strong>not evolved</strong> when a metal reacts with Nitric Acid (HNO<sub>3</sub>). This is because HNO<sub>3</sub> is a strong oxidizing agent. It oxidizes the H<sub>2</sub> produced to water (H<sub>2</sub>O) and itself gets reduced to nitrogen oxides (N<sub>2</sub>O, NO, NO<sub>2</sub>).<br>
+      <em>Exception:</em> Only very active metals like Magnesium (Mg) and Manganese (Mn) react with highly dilute HNO<sub>3</sub> (1-2%) to evolve H<sub>2</sub> gas.</p>
+    </div>
+
+    <p>Similarly, certain active metals like Zinc, Aluminium, and Lead (which form amphoteric oxides) react with strong bases (like NaOH, KOH) on heating to evolve hydrogen gas.</p>
+    <div style="background: #eff6ff; padding: 15px; border-left: 4px solid #3b82f6; font-family: monospace; font-size: 1.1em; margin: 10px 0; overflow-x: auto;">
+      Base + Metal → Salt + Hydrogen Gas (H<sub>2</sub>↑)
+    </div>
+    <ul>
+      <li><span style="color: #4f46e5; font-weight: bold;">Example 1 (Zinc):</span> Zn(s) + 2NaOH(aq) → <small>(Heat)</small> Na<sub>2</sub>ZnO<sub>2</sub>(aq) (Sodium zincate) + H<sub>2</sub>(g)↑</li>
+      <li><span style="color: #4f46e5; font-weight: bold;">Example 2 (Aluminium):</span> 2Al(s) + 2NaOH(aq) + 2H<sub>2</sub>O(l) → 2NaAlO<sub>2</sub>(aq) (Sodium aluminate) + 3H<sub>2</sub>(g)↑</li>
+    </ul>
+
+    <div style="background: #fffbeb; padding: 15px; border: 2px dashed #f59e0b; border-radius: 8px; margin: 20px 0;">
+      <h4 style="margin-top: 0; color: #b45309;">Test for Hydrogen Gas (Pop Test)</h4>
+      <p>The presence of hydrogen gas is confirmed by bringing a burning candle near the gas bubbles. The gas burns with a characteristic <span style="font-weight: bold; color: #dc2626;">'pop' sound</span>.</p>
+    </div>
+
+    <div style="text-align: center; margin: 30px 0;">
+      <!-- SVGs updated with proper pixel font sizes and centering properties -->
+      <svg width="400" height="300" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+        <!-- Beaker/Test tube -->
+        <rect x="50" y="100" width="80" height="150" fill="#e2e8f0" stroke="#333" stroke-width="3" rx="10"></rect>
+        <!-- Liquid -->
+        <rect x="52" y="150" width="76" height="98" fill="#bfdbfe" rx="5"></rect>
+        <!-- Zinc granules -->
+        <circle cx="70" cy="230" r="6" fill="#64748b"></circle>
+        <circle cx="90" cy="240" r="5" fill="#64748b"></circle>
+        <circle cx="110" cy="225" r="7" fill="#64748b"></circle>
+        <circle cx="80" cy="210" r="4" fill="#64748b"></circle>
+        <!-- Delivery tube -->
+        <path d="M 90 100 L 90 50 L 250 50 L 250 200" fill="none" stroke="#64748b" stroke-width="8"></path>
+        <path d="M 90 100 L 90 50 L 250 50 L 250 200" fill="none" stroke="#f1f5f9" stroke-width="4"></path>
+        <!-- Cork -->
+        <rect x="45" y="90" width="90" height="15" fill="#d97706" rx="2"></rect>
+        <!-- Trough with soap solution -->
+        <path d="M 180 200 Q 250 250 320 200 Z" fill="#93c5fd" stroke="#333" stroke-width="2"></path>
+        <!-- Bubbles -->
+        <circle cx="250" cy="180" r="8" fill="white" stroke="#333"></circle>
+        <circle cx="260" cy="160" r="10" fill="white" stroke="#333"></circle>
+        <circle cx="245" cy="130" r="12" fill="white" stroke="#333"></circle>
+        <circle cx="270" cy="100" r="15" fill="white" stroke="#333"></circle>
+        <!-- Burning candle -->
+        <rect x="320" y="80" width="15" height="60" fill="#fcd34d" stroke="#333" rx="2"></rect>
+        <!-- Flame -->
+        <path d="M 327 80 Q 335 50 327 60 Q 320 50 327 80" fill="#ef4444"></path>
+        <path d="M 327 75 Q 330 60 327 65 Q 324 60 327 75" fill="#fef08a"></path>
+        <!-- Pop sound -->
+        <path d="M 285 80 L 295 70 L 290 85 L 305 85 L 295 95 L 310 105 L 290 100 L 280 115 L 280 100 L 265 95 Z" fill="#fbbf24" stroke="#d97706" stroke-width="2"></path>
+        <text x="290" y="95" font-size="14px" font-family="Arial" font-weight="bold" fill="#b45309" text-anchor="middle" dominant-baseline="middle">POP!</text>
+        
+        <text x="90" y="270" font-size="14px" font-family="Arial" font-weight="bold" text-anchor="middle">Zinc + Dil. H2SO4</text>
+        <text x="250" y="270" font-size="14px" font-family="Arial" font-weight="bold" text-anchor="middle">Soap Solution</text>
+      </svg>
+    </div>
+
+    <h3 style="color: #2563eb; border-bottom: 2px solid #bfdbfe; padding-bottom: 8px;">2.2 Reaction of Acids with Metal Carbonates and Metal Hydrogencarbonates</h3>
+    <p>All metal carbonates (CO<sub>3</sub><sup>2-</sup>) and hydrogencarbonates/bicarbonates (HCO<sub>3</sub><sup>-</sup>) react with acids to form a corresponding salt, carbon dioxide gas, and water.</p>
+    <div style="background: #fef2f2; padding: 15px; border-left: 4px solid #ef4444; font-family: monospace; font-size: 1.1em; margin: 10px 0; overflow-x: auto;">
+      Metal Carbonate/Bicarbonate + Acid → Salt + Carbon Dioxide (CO<sub>2</sub>↑) + Water
+    </div>
+    <ul>
+      <li><span style="color: #4f46e5; font-weight: bold;">Example 1 (Carbonate):</span> Na<sub>2</sub>CO<sub>3</sub>(s) + 2HCl(aq) → 2NaCl(aq) + H<sub>2</sub>O(l) + CO<sub>2</sub>(g)↑</li>
+      <li><span style="color: #4f46e5; font-weight: bold;">Example 2 (Bicarbonate):</span> NaHCO<sub>3</sub>(s) + HCl(aq) → NaCl(aq) + H<sub>2</sub>O(l) + CO<sub>2</sub>(g)↑</li>
+      <li><span style="color: #4f46e5; font-weight: bold;">Example 3 (Limestone/Marble):</span> CaCO<sub>3</sub>(s) + 2HCl(aq) → CaCl<sub>2</sub>(aq) + H<sub>2</sub>O(l) + CO<sub>2</sub>(g)↑</li>
+    </ul>
+    
+    <div style="background: #fffbeb; padding: 15px; border: 2px dashed #f59e0b; border-radius: 8px; margin: 20px 0;">
+      <h4 style="margin-top: 0; color: #b45309;">Test for Carbon Dioxide Gas (Limewater Test)</h4>
+      <p>When CO<sub>2</sub> gas is passed through limewater (calcium hydroxide solution), the limewater turns <span style="font-weight: bold; color: #1e293b;">milky</span> due to the formation of a white precipitate of calcium carbonate.</p>
+      <div style="font-family: monospace; background: #fef3c7; padding: 10px; border-radius: 4px; overflow-x: auto;">Ca(OH)<sub>2</sub>(aq) + CO<sub>2</sub>(g) → CaCO<sub>3</sub>(s) [White ppt] + H<sub>2</sub>O(l)</div>
+      <p>On passing <strong>excess</strong> CO<sub>2</sub> gas through the milky limewater, the milkiness disappears because a soluble salt, calcium hydrogencarbonate, is formed.</p>
+      <div style="font-family: monospace; background: #fef3c7; padding: 10px; border-radius: 4px; overflow-x: auto;">CaCO<sub>3</sub>(s) + H<sub>2</sub>O(l) + CO<sub>2</sub>(g) → Ca(HCO<sub>3</sub>)<sub>2</sub>(aq) [Soluble in water]</div>
+    </div>
+
+    <div style="text-align: center; margin: 30px 0;">
+      <svg width="450" height="250" viewBox="0 0 450 250" xmlns="http://www.w3.org/2000/svg">
+        <!-- Test Tube 1 (Reaction) -->
+        <rect x="50" y="50" width="40" height="150" fill="#e2e8f0" stroke="#333" stroke-width="2" rx="10"></rect>
+        <rect x="51" y="100" width="38" height="98" fill="#f8fafc" rx="5"></rect>
+        <circle cx="60" cy="180" r="5" fill="#94a3b8"></circle><circle cx="80" cy="190" r="4" fill="#94a3b8"></circle> <!-- Marble chips -->
+        <rect x="48" y="40" width="44" height="10" fill="#d97706" rx="2"></rect> <!-- Cork -->
+        <text x="70" y="220" font-family="Arial" font-size="14px" font-weight="bold" text-anchor="middle">Na2CO3 + dil. HCl</text>
+        
+        <!-- Delivery Tube -->
+        <path d="M 70 45 L 70 20 L 250 20 L 250 150" fill="none" stroke="#64748b" stroke-width="6"></path>
+        <path d="M 70 45 L 70 20 L 250 20 L 250 150" fill="none" stroke="#f1f5f9" stroke-width="2"></path>
+        
+        <!-- Test Tube 2 (Limewater) -->
+        <rect x="230" y="70" width="40" height="130" fill="#e2e8f0" stroke="#333" stroke-width="2" rx="10"></rect>
+        <rect x="231" y="120" width="38" height="78" fill="#f1f5f9" rx="5"></rect> <!-- Milky solution -->
+        <circle cx="250" cy="140" r="4" fill="white" stroke="#333"></circle><circle cx="240" cy="130" r="3" fill="white" stroke="#333"></circle>
+        <text x="250" y="220" font-family="Arial" font-size="14px" font-weight="bold" text-anchor="middle">Limewater turns Milky</text>
+      </svg>
+    </div>
+
+    <h3 style="color: #2563eb; border-bottom: 2px solid #bfdbfe; padding-bottom: 8px;">2.2a Reaction of Acids with Metal Sulphites and Bisulphites (Advanced Addition)</h3>
+    <p>Similar to carbonates, acids react with metal sulphites (SO<sub>3</sub><sup>2-</sup>) and bisulphites (HSO<sub>3</sub><sup>-</sup>) to evolve <span style="color: #b45309; font-weight: bold;">Sulphur dioxide gas (SO<sub>2</sub>)</span>.</p>
+    <div style="background: #fef2f2; padding: 15px; border-left: 4px solid #ef4444; font-family: monospace; font-size: 1.1em; margin: 10px 0; overflow-x: auto;">
+      Metal Sulphite + Acid → Salt + Water + Sulphur Dioxide (SO<sub>2</sub>↑)
+    </div>
+    <ul>
+      <li>Na<sub>2</sub>SO<sub>3</sub>(s) + 2HCl(aq) → 2NaCl(aq) + H<sub>2</sub>O(l) + SO<sub>2</sub>(g)↑</li>
+    </ul>
+    <p><strong>Test for SO<sub>2</sub> gas:</strong> It has a suffocating smell of burning sulphur. It turns acidified potassium dichromate (K<sub>2</sub>Cr<sub>2</sub>O<sub>7</sub>) paper from <strong>orange to green</strong>.</p>
+    
+    <h3 style="color: #2563eb; border-bottom: 2px solid #bfdbfe; padding-bottom: 8px;">2.2b Reaction of Acids with Metal Sulphides (Advanced Addition)</h3>
+    <p>When an acid reacts with a metal sulphide, it evolves <span style="color: #7c3aed; font-weight: bold;">Hydrogen Sulphide gas (H<sub>2</sub>S)</span>.</p>
+    <div style="background: #fef2f2; padding: 15px; border-left: 4px solid #ef4444; font-family: monospace; font-size: 1.1em; margin: 10px 0; overflow-x: auto;">
+      Metal Sulphide + Acid → Salt + Hydrogen Sulphide Gas (H<sub>2</sub>S↑)
+    </div>
+    <ul>
+      <li>ZnS(s) + 2HCl(aq) → ZnCl<sub>2</sub>(aq) + H<sub>2</sub>S(g)↑</li>
+    </ul>
+    <p><strong>Test for H<sub>2</sub>S gas:</strong> It has a distinct smell of <strong>rotten eggs</strong> and turns lead acetate paper black.</p>
+
+    <h3 style="color: #2563eb; border-bottom: 2px solid #bfdbfe; padding-bottom: 8px;">2.3 Neutralization Reaction (Acid + Base)</h3>
+    <p>A chemical reaction in which an acid reacts completely with a base to form a salt and water as the only products is called a <span style="color: #9333ea; font-weight: bold;">Neutralization reaction</span>. This reaction involves the combination of H<sup>+</sup> (or H<sub>3</sub>O<sup>+</sup>) ions from the acid with OH<sup>-</sup> ions from the base to form water.</p>
+    <div style="background: #faf5ff; padding: 15px; border-left: 4px solid #8b5cf6; font-family: monospace; font-size: 1.1em; margin: 10px 0; overflow-x: auto;">
+      Acid + Base → Salt + Water
+    </div>
+    <ul>
+      <li>NaOH(aq) + HCl(aq) → NaCl(aq) + H<sub>2</sub>O(l)</li>
+      <li>2NaOH(aq) + H<sub>2</sub>SO<sub>4</sub>(aq) → Na<sub>2</sub>SO<sub>4</sub>(aq) + 2H<sub>2</sub>O(l)</li>
+      <li>KOH(aq) + HNO<sub>3</sub>(aq) → KNO<sub>3</sub>(aq) + H<sub>2</sub>O(l)</li>
+      <li><span style="color: #8b5cf6; font-weight: bold;">Ionic perspective:</span> H<sup>+</sup>(aq) + OH<sup>-</sup>(aq) → H<sub>2</sub>O(l)</li>
+    </ul>
+
+    <h3 style="color: #2563eb; border-bottom: 2px solid #bfdbfe; padding-bottom: 8px;">2.4 Reaction of Metallic Oxides with Acids</h3>
+    <p>Metallic oxides (e.g., CuO, MgO, CaO, ZnO) react with acids to form salt and water. Since they behave similarly to bases (Neutralization), metallic oxides are classified as <span style="color: #10b981; font-weight: bold;">Basic Oxides</span>.</p>
+    <div style="background: #fef2f2; padding: 15px; border-left: 4px solid #ef4444; font-family: monospace; font-size: 1.1em; margin: 10px 0; overflow-x: auto;">
+      Metallic Oxide + Acid → Salt + Water
+    </div>
+    <ul>
+      <li>CuO(s) (Black) + 2HCl(aq) → CuCl<sub>2</sub>(aq) (Blue-green) + H<sub>2</sub>O(l)</li>
+      <li>MgO(s) + H<sub>2</sub>SO<sub>4</sub>(aq) → MgSO<sub>4</sub>(aq) + H<sub>2</sub>O(l)</li>
+      <li>ZnO(s) + 2HCl(aq) → ZnCl<sub>2</sub>(aq) + H<sub>2</sub>O(l)</li>
+    </ul>
+    
+    <div style="background: #fffbeb; padding: 15px; border: 2px dashed #f59e0b; border-radius: 8px; margin: 20px 0;">
+      <h4 style="margin-top: 0; color: #b45309;">Advanced Note: Amphoteric Oxides</h4>
+      <p>While most metallic oxides are basic, some metallic oxides like <strong>Zinc Oxide (ZnO)</strong> and <strong>Aluminium Oxide (Al<sub>2</sub>O<sub>3</sub>)</strong> show both acidic as well as basic behaviour. Such oxides are known as <strong>Amphoteric Oxides</strong>. They react with both acids and bases to produce salt and water.</p>
+      <ul style="font-family: monospace; font-size: 0.95em;">
+        <li>ZnO + 2HCl → ZnCl<sub>2</sub> + H<sub>2</sub>O (Acting as Base)</li>
+        <li>ZnO + 2NaOH → Na<sub>2</sub>ZnO<sub>2</sub> + H<sub>2</sub>O (Acting as Acid)</li>
+      </ul>
+    </div>
+
+    <h3 style="color: #2563eb; border-bottom: 2px solid #bfdbfe; padding-bottom: 8px;">2.5 Reaction of Non-Metallic Oxides with Bases</h3>
+    <p>Non-metallic oxides (e.g., CO<sub>2</sub>, SO<sub>2</sub>, SO<sub>3</sub>) react with bases to form salt and water. This proves that non-metallic oxides are <span style="color: #dc2626; font-weight: bold;">Acidic Oxides</span>.</p>
+    <div style="background: #eff6ff; padding: 15px; border-left: 4px solid #3b82f6; font-family: monospace; font-size: 1.1em; margin: 10px 0; overflow-x: auto;">
+      Non-metallic Oxide + Base → Salt + Water
+    </div>
+    <ul>
+      <li>CO<sub>2</sub>(g) + Ca(OH)<sub>2</sub>(aq) → CaCO<sub>3</sub>(s) + H<sub>2</sub>O(l)</li>
+      <li>CO<sub>2</sub>(g) + 2NaOH(aq) → Na<sub>2</sub>CO<sub>3</sub>(aq) + H<sub>2</sub>O(l)</li>
+    </ul>
+  </div>
+
+  <h3 style="color: #1e3a8a; border-left: 5px solid #3b82f6; padding-left: 10px; background: #e0e7ff; padding: 10px; border-radius: 4px;">Questions &amp; Answers on Topic 2</h3>
+
+  <div class="question" style="background: #f8fafc; border-left: 5px solid #3b82f6; padding: 15px; margin: 15px 0; border-radius: 4px;">
+    <strong>Q8: What happens when an acid reacts with a metal? Give a chemical equation of the reaction involved. Which gas is usually liberated? How will you test for the presence of this gas?</strong>
+  </div>
+  <div class="answer" style="background: #ecfdf5; border-left: 5px solid #10b981; padding: 15px; margin: 10px 0 25px 0; border-radius: 4px;">
+    <strong>Answer:</strong> When an acid reacts with an active metal, a salt and hydrogen gas are formed.<br>
+    Zn(s) + H<sub>2</sub>SO<sub>4</sub>(dil) → ZnSO<sub>4</sub>(aq) + H<sub>2</sub>(g)<br>
+    <strong>Gas liberated:</strong> Hydrogen gas.<br>
+    <strong>Test:</strong> When a burning candle is brought near a gas-filled soap bubble, the gas burns with a characteristic 'pop' sound.
+  </div>
+
+  <div class="question" style="background: #f8fafc; border-left: 5px solid #3b82f6; padding: 15px; margin: 15px 0; border-radius: 4px;">
+    <strong>Q9: Equal lengths of magnesium ribbons are taken in test tubes A and B. Hydrochloric acid (HCl) is added to test tube A, while acetic acid (CH<sub>3</sub>COOH) is added to test tube B. Amount and concentration taken for both the acids are same. In which test tube will the fizzing occur more vigorously and why?</strong>
+  </div>
+  <div class="answer" style="background: #ecfdf5; border-left: 5px solid #10b981; padding: 15px; margin: 10px 0 25px 0; border-radius: 4px;">
+    <strong>Answer:</strong> Fizzing occurs more vigorously in test tube A (Hydrochloric acid). This is because HCl is a strong acid and completely dissociates to produce a high concentration of H<sup>+</sup> ions, making the reaction with magnesium very fast. Acetic acid is a weak acid, producing fewer H<sup>+</sup> ions, making the reaction slower. The fizzing is due to the evolution of hydrogen gas.
+  </div>
+
+  <div class="question" style="background: #f8fafc; border-left: 5px solid #3b82f6; padding: 15px; margin: 15px 0; border-radius: 4px;">
+    <strong>Q10: A metal compound A reacts with dilute hydrochloric acid to produce effervescence. The gas evolved extinguishes a burning candle. Write a balanced chemical equation for the reaction if one of the compounds formed is calcium chloride.</strong>
+  </div>
+  <div class="answer" style="background: #ecfdf5; border-left: 5px solid #10b981; padding: 15px; margin: 10px 0 25px 0; border-radius: 4px;">
+    <strong>Answer:</strong> Since the gas extinguishes a burning candle and produces effervescence, the gas is Carbon Dioxide (CO<sub>2</sub>). The salt formed is Calcium chloride (CaCl<sub>2</sub>). Thus, the metal compound A must be Calcium Carbonate (CaCO<sub>3</sub>).<br>
+    CaCO<sub>3</sub>(s) + 2HCl(aq) → CaCl<sub>2</sub>(aq) + CO<sub>2</sub>(g) + H<sub>2</sub>O(l)
+  </div>
+
+  <div class="question" style="background: #f8fafc; border-left: 5px solid #3b82f6; padding: 15px; margin: 15px 0; border-radius: 4px;">
+    <strong>Q11: What happens when an acid reacts with a metal oxide? Explain with the help of an example. Write a balanced equation. What does this reaction tell us about the nature of metal oxides?</strong>
+  </div>
+  <div class="answer" style="background: #ecfdf5; border-left: 5px solid #10b981; padding: 15px; margin: 10px 0 25px 0; border-radius: 4px;">
+    <strong>Answer:</strong> Acids react with metal oxides to form salt and water. <br>
+    Example: When black Copper (II) oxide reacts with dilute hydrochloric acid, the solution becomes blue-green due to the formation of Copper (II) chloride.<br>
+    CuO(s) + 2HCl(aq) → CuCl<sub>2</sub>(aq) + H<sub>2</sub>O(l)<br>
+    Since this reaction is similar to a neutralization reaction (Acid + Base → Salt + Water), it tells us that metallic oxides are <strong>basic</strong> in nature.
+  </div>
+
+  <div class="question" style="background: #f8fafc; border-left: 5px solid #3b82f6; padding: 15px; margin: 15px 0; border-radius: 4px;">
+    <strong>Q12: When carbon dioxide is passed through lime water:<br>(i) for a short time?<br>(ii) for a considerable time?<br>Write equations of the reactions involved.</strong>
+  </div>
+  <div class="answer" style="background: #ecfdf5; border-left: 5px solid #10b981; padding: 15px; margin: 10px 0 25px 0; border-radius: 4px;">
+    <strong>Answer:</strong><br>
+    (i) When CO<sub>2</sub> is passed for a short time, lime water turns milky due to the formation of an insoluble white precipitate of calcium carbonate.<br>
+    Ca(OH)<sub>2</sub>(aq) + CO<sub>2</sub>(g) → CaCO<sub>3</sub>(s) + H<sub>2</sub>O(l)<br>
+    (ii) When excess CO<sub>2</sub> is passed for a considerable time, the milkiness disappears because the insoluble calcium carbonate gets converted into soluble calcium bicarbonate.<br>
+    CaCO<sub>3</sub>(s) + H<sub>2</sub>O(l) + CO<sub>2</sub>(g) → Ca(HCO<sub>3</sub>)<sub>2</sub>(aq)
+  </div>
+
+  <div class="question" style="background: #f8fafc; border-left: 5px solid #3b82f6; padding: 15px; margin: 15px 0; border-radius: 4px;">
+    <strong>Q13: What happens when nitric acid is added to egg shell?</strong>
+  </div>
+  <div class="answer" style="background: #ecfdf5; border-left: 5px solid #10b981; padding: 15px; margin: 10px 0 25px 0; border-radius: 4px;">
+    <strong>Answer:</strong> Egg shells are made of calcium carbonate (CaCO<sub>3</sub>). When nitric acid (HNO<sub>3</sub>) is added, it reacts with the calcium carbonate to form calcium nitrate, water, and liberates carbon dioxide gas with brisk effervescence.<br>
+    CaCO<sub>3</sub> + 2HNO<sub>3</sub> → Ca(NO<sub>3</sub>)<sub>2</sub> + H<sub>2</sub>O + CO<sub>2</sub>↑
+  </div>
+
+  <div class="question" style="background: #f8fafc; border-left: 5px solid #3b82f6; padding: 15px; margin: 15px 0; border-radius: 4px;">
+    <strong>Q14: Why should curd and sour substances not be kept in brass and copper vessels?</strong>
+  </div>
+  <div class="answer" style="background: #ecfdf5; border-left: 5px solid #10b981; padding: 15px; margin: 10px 0 25px 0; border-radius: 4px;">
+    <strong>Answer:</strong> Curd and other sour food items contain organic acids (like lactic acid in curd). If kept in brass or copper vessels, these acids react with the metal to form toxic/poisonous metallic salts which can cause food poisoning and harm human health.
+  </div>
+
+  <div class="question" style="background: #f8fafc; border-left: 5px solid #3b82f6; padding: 15px; margin: 15px 0; border-radius: 4px;">
+    <strong>Q14a (Extra): A gas X reacts with limewater and turns it milky. The milkiness disappears when excess of gas X is passed. Another gas Y, when passed through acidified potassium dichromate solution, turns it from orange to green. Identify X and Y.</strong>
+  </div>
+  <div class="answer" style="background: #ecfdf5; border-left: 5px solid #10b981; padding: 15px; margin: 10px 0 25px 0; border-radius: 4px;">
+    <strong>Answer:</strong> Gas X is Carbon Dioxide (CO<sub>2</sub>). Gas Y is Sulphur Dioxide (SO<sub>2</sub>).
+  </div>
+
+
+  <!-- TOPIC 3 -->
+  <h2 class="topic-heading" style="background: linear-gradient(90deg, #2563eb, #06b6d4); color: white; padding: 18px 25px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); margin-top: 50px;">TOPIC 3: IONIZATION, STRENGTH, CONCENTRATION, DILUTION &amp; BASICITY</h2>
+  
+  <div style="background: white; padding: 25px; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); margin-bottom: 30px;">
+    <h3 style="color: #2563eb; border-bottom: 2px solid #bfdbfe; padding-bottom: 8px;">3.1 What do all Acids and Bases have in common?</h3>
+    <p>All acids produce <span style="color: #dc2626; font-weight: bold;">Hydrogen ions (H<sup>+</sup>)</span> or <span style="color: #dc2626; font-weight: bold;">Hydronium ions (H<sub>3</sub>O<sup>+</sup>)</span> in aqueous solution. This is responsible for their acidic properties.</p>
+    <ul>
+      <li>HCl(aq) → H<sup>+</sup>(aq) + Cl<sup>-</sup>(aq)</li>
+      <li>H<sup>+</sup> + H<sub>2</sub>O → H<sub>3</sub>O<sup>+</sup> (Hydrogen ions cannot exist independently, they attach to water molecules).</li>
+    </ul>
+
+    <div style="background: #fffbeb; padding: 15px; border: 2px dashed #f59e0b; border-radius: 8px; margin: 20px 0;">
+      <h4 style="margin-top: 0; color: #b45309;">Advanced Concept: Structure of the Hydronium Ion (H<sub>3</sub>O<sup>+</sup>)</h4>
+      <p>A bare proton (H<sup>+</sup>) is highly reactive and cannot exist freely in an aqueous solution. It immediately forms a coordinate covalent bond with the lone pair of electrons on the oxygen atom of a water molecule, yielding the hydronium ion.</p>
+      <!-- Structure rewritten to be immune to text overlap when scaling -->
+      <div style="background: #fef3c7; padding: 15px; border-radius: 8px; font-family: monospace; font-size: 1.2em; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; margin: 15px auto; width: fit-content; max-width: 100%; overflow-x: auto;">
+        <div>H<sup>+</sup> + :OH<sub>2</sub> → [H-O-H]<sup>+</sup></div>
+        <div>|</div>
+        <div>H</div>
+      </div>
+    </div>
+    
+    <p>All bases produce <span style="color: #2563eb; font-weight: bold;">Hydroxide ions (OH<sup>-</sup>)</span> in aqueous solution. This is responsible for their basic properties.</p>
+    <ul>
+      <li>NaOH(aq) → Na<sup>+</sup>(aq) + OH<sup>-</sup>(aq)</li>
+      <li>Mg(OH)<sub>2</sub>(aq) → Mg<sup>2+</sup>(aq) + 2OH<sup>-</sup>(aq)</li>
+    </ul>
+
+    <h3 style="color: #2563eb; border-bottom: 2px solid #bfdbfe; padding-bottom: 8px; margin-top: 30px;">3.2 Basicity of Acids &amp; Acidity of Bases</h3>
+    <div class="table-responsive">
+      <table>
+        <tbody><tr>
+          <td style="vertical-align: top; width: 50%;">
+            <h4 style="color: #dc2626; margin-top: 0;">Basicity of an Acid</h4>
+            <p>The number of replaceable hydrogen ions (H<sup>+</sup>) produced by one molecule of an acid in aqueous solution.</p>
+            <ul>
+              <li><strong>Monobasic (1 H<sup>+</sup>):</strong> HCl, HNO<sub>3</sub>, CH<sub>3</sub>COOH</li>
+              <li><strong>Dibasic (2 H<sup>+</sup>):</strong> H<sub>2</sub>SO<sub>4</sub>, H<sub>2</sub>CO<sub>3</sub></li>
+              <li><strong>Tribasic (3 H<sup>+</sup>):</strong> H<sub>3</sub>PO<sub>4</sub></li>
+            </ul>
+          </td>
+          <td style="vertical-align: top; width: 50%;">
+            <h4 style="color: #2563eb; margin-top: 0;">Acidity of a Base</h4>
+            <p>The number of replaceable hydroxide ions (OH<sup>-</sup>) produced by one molecule of a base in aqueous solution.</p>
+            <ul>
+              <li><strong>Monoacidic (1 OH<sup>-</sup>):</strong> NaOH, KOH, NH<sub>4</sub>OH</li>
+              <li><strong>Diacidic (2 OH<sup>-</sup>):</strong> Ca(OH)<sub>2</sub>, Mg(OH)<sub>2</sub></li>
+              <li><strong>Triacidic (3 OH<sup>-</sup>):</strong> Al(OH)<sub>3</sub></li>
+            </ul>
+          </td>
+        </tr>
+      </tbody></table>
+    </div>
+
+    <h3 style="color: #2563eb; border-bottom: 2px solid #bfdbfe; padding-bottom: 8px;">3.3 Conduction of Electricity</h3>
+    <p>The aqueous solutions of acids and bases conduct electricity due to the presence of free, mobile charged particles called <strong>ions</strong>.</p>
+    <div style="background: #fffbeb; padding: 15px; border: 2px dashed #f59e0b; border-radius: 8px; margin: 20px 0;">
+      <h4 style="margin-top: 0; color: #b45309;">Why do Glucose and Alcohol not conduct electricity?</h4>
+      <p>Compounds like Glucose (C<sub>6</sub>H<sub>12</sub>O<sub>6</sub>) and Alcohol (C<sub>2</sub>H<sub>5</sub>OH) contain hydrogen, but they are covalent compounds and do not dissociate into H<sup>+</sup> ions in water. Since no ions are produced, their aqueous solutions do not conduct electricity.</p>
+    </div>
+
+    <h3 style="color: #2563eb; border-bottom: 2px solid #bfdbfe; padding-bottom: 8px;">3.4 Role of Water in Acidic/Basic Behaviour</h3>
+    <p>Acids and bases show their respective properties <strong>only in the presence of water</strong>. Water aids in the dissociation of the molecules into ions.</p>
+    <ul style="background: #f1f5f9; padding: 15px 30px; border-radius: 5px;">
+      <li><strong>Dry HCl gas vs Wet Litmus:</strong> Dry HCl gas does not change the color of dry blue litmus paper because in the absence of water, HCl does not ionize to produce H<sup>+</sup> ions. When passed over a moist litmus paper, water causes HCl to dissociate into H<sup>+</sup> and Cl<sup>-</sup>, changing the color to red.</li>
+    </ul>
+
+    <h3 style="color: #2563eb; border-bottom: 2px solid #bfdbfe; padding-bottom: 8px;">3.5 Strong vs Weak Acids &amp; Bases (Degree of Ionization Comparison)</h3>
+    <div class="table-responsive">
+      <table style="font-size: 1.05em; text-align: left;">
+        <thead>
+          <tr style="background-color: #475569; color: white;">
+            <th>Category</th>
+            <th>Definition &amp; Characteristics</th>
+            <th>Examples</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="font-weight: bold; background-color: #fee2e2;">Strong Acid</td>
+            <td>An acid that is completely (100%) ionized in aqueous solution. Excellent conductor of electricity. Reaction is irreversible.</td>
+            <td>HCl, H<sub>2</sub>SO<sub>4</sub>, HNO<sub>3</sub></td>
+          </tr>
+          <tr>
+            <td style="font-weight: bold; background-color: #fef08a;">Weak Acid</td>
+            <td>An acid that is only partially ionized in water (contains ions and molecules). Poor conductor. Reaction is reversible.</td>
+            <td>CH<sub>3</sub>COOH (Acetic), H<sub>2</sub>CO<sub>3</sub> (Carbonic), Citric acid</td>
+          </tr>
+          <tr>
+            <td style="font-weight: bold; background-color: #dbeafe;">Strong Base</td>
+            <td>A base that completely ionizes in water to produce a large amount of OH<sup>-</sup> ions. Highly corrosive.</td>
+            <td>NaOH, KOH</td>
+          </tr>
+          <tr>
+            <td style="font-weight: bold; background-color: #e0e7ff;">Weak Base</td>
+            <td>A base that partially ionizes in water to produce a small amount of OH<sup>-</sup> ions.</td>
+            <td>NH<sub>4</sub>OH, Ca(OH)<sub>2</sub>, Mg(OH)<sub>2</sub></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="color: #2563eb; border-bottom: 2px solid #bfdbfe; padding-bottom: 8px;">3.6 Concentrated vs Dilute &amp; The Process of Dilution</h3>
+    
+    <div class="table-responsive">
+      <table style="text-align: left;">
+        <tbody><tr style="background: #3b82f6; color: white;">
+          <th>Concentrated Acid/Base</th>
+          <th>Diluted Acid/Base</th>
+        </tr>
+        <tr>
+          <td style="background: #eff6ff;">Contains a large amount of solute (acid/base) and minimum water.</td>
+          <td style="background: #f8fafc;">Contains a small amount of solute dissolved in a large amount of water.</td>
+        </tr>
+        <tr>
+          <td style="background: #eff6ff;">High concentration of H<sub>3</sub>O<sup>+</sup> or OH<sup>-</sup> ions per unit volume.</td>
+          <td style="background: #f8fafc;">Low concentration of H<sub>3</sub>O<sup>+</sup> or OH<sup>-</sup> ions per unit volume.</td>
+        </tr>
+      </tbody></table>
+    </div>
+
+    <div style="background: #fef2f2; padding: 15px; border-left: 4px solid #ef4444; border-radius: 8px; margin: 20px 0;">
+      <h4 style="margin-top: 0; color: #b91c1c;">Dilution Warning: Always add Acid to Water!</h4>
+      <p>The process of dissolving an acid or a base in water is highly <strong>exothermic</strong> (releases a lot of heat). Therefore, concentrated acids must always be added slowly to water with constant stirring.</p>
+      <p><strong>If water is added to a concentrated acid:</strong> The immense heat generated suddenly may cause the mixture to splash out and cause severe acid burns. The glass container may also break due to excessive local heating.</p>
+      <p><strong>Effect on concentration:</strong> Dilution of an acid or base lowers the concentration of ions (H<sub>3</sub>O<sup>+</sup> / OH<sup>-</sup>) per unit volume.</p>
+    </div>
+  </div>
+
+  <h3 style="color: #1e3a8a; border-left: 5px solid #3b82f6; padding-left: 10px; background: #e0e7ff; padding: 10px; border-radius: 4px;">Questions &amp; Answers on Topic 3</h3>
+
+  <div class="question" style="background: #f8fafc; border-left: 5px solid #3b82f6; padding: 15px; margin: 15px 0; border-radius: 4px;">
+    <strong>Q15: Why does dry HCl gas not change the colour of the dry litmus paper?</strong>
+  </div>
+  <div class="answer" style="background: #ecfdf5; border-left: 5px solid #10b981; padding: 15px; margin: 10px 0 25px 0; border-radius: 4px;">
+    <strong>Answer:</strong> Dry HCl gas does not contain any free hydrogen ions (H<sup>+</sup>) in the absence of moisture/water. Since the color of litmus paper changes only in the presence of H<sup>+</sup> ions, dry HCl gas does not behave as an acid and cannot change the color of dry blue litmus paper.
+  </div>
+
+  <div class="question" style="background: #f8fafc; border-left: 5px solid #3b82f6; padding: 15px; margin: 15px 0; border-radius: 4px;">
+    <strong>Q16: During the preparation of hydrogen chloride gas on a humid day, the gas is usually passed through the guard tube containing calcium chloride. The role of calcium chloride taken in the guard tube is to:<br>
+    (a) absorb the evolved gas<br>
+    (b) moisten the gas<br>
+    (c) absorb moisture from the gas<br>
+    (d) absorb Cl⁻ ions from the evolved gas</strong>
+  </div>
+  <div class="answer" style="background: #ecfdf5; border-left: 5px solid #10b981; padding: 15px; margin: 10px 0 25px 0; border-radius: 4px;">
+    <strong>Answer:</strong> (c) absorb moisture from the gas. (Anhydrous calcium chloride is a good drying/desiccant agent).
+  </div>
+
+  <div class="question" style="background: #f8fafc; border-left: 5px solid #3b82f6; padding: 15px; margin: 15px 0; border-radius: 4px;">
+    <strong>Q17: Why do HCl, HNO<sub>3</sub>, etc., show acidic characters in aqueous solutions while solutions of compounds like alcohol and glucose do not show acidic character?</strong>
+  </div>
+  <div class="answer" style="background: #ecfdf5; border-left: 5px solid #10b981; padding: 15px; margin: 10px 0 25px 0; border-radius: 4px;">
+    <strong>Answer:</strong> HCl and HNO<sub>3</sub> dissociate in the presence of water to form free hydrogen ions (H<sup>+</sup>) or hydronium ions (H<sub>3</sub>O<sup>+</sup>), which are responsible for acidic character. However, covalent compounds like alcohol and glucose do not dissociate/ionize in water to produce H<sup>+</sup> ions. Hence, they do not show acidic character.
+  </div>
+
+  <div class="question" style="background: #f8fafc; border-left: 5px solid #3b82f6; padding: 15px; margin: 15px 0; border-radius: 4px;">
+    <strong>Q18: While diluting an acid, why is it recommended that the acid should be added to water and not water to the acid?</strong>
+  </div>
+  <div class="answer" style="background: #ecfdf5; border-left: 5px solid #10b981; padding: 15px; margin: 10px 0 25px 0; border-radius: 4px;">
+    <strong>Answer:</strong> The process of dissolving an acid in water is a highly exothermic reaction. If water is added to a concentrated acid, a huge amount of heat is generated suddenly. This heat can change some water to steam explosively, causing the acid to splash out and cause severe chemical burns. The glass container might also crack. Hence, acid is added dropwise to water with constant stirring to dissipate the heat gradually.
+  </div>
+
+  <div class="question" style="background: #f8fafc; border-left: 5px solid #3b82f6; padding: 15px; margin: 15px 0; border-radius: 4px;">
+    <strong>Q19: How is the concentration of hydronium ions (H<sub>3</sub>O⁺) affected when a solution of an acid is diluted?</strong>
+  </div>
+  <div class="answer" style="background: #ecfdf5; border-left: 5px solid #10b981; padding: 15px; margin: 10px 0 25px 0; border-radius: 4px;">
+    <strong>Answer:</strong> On dilution, the volume of the solution increases, but the number of hydronium ions remains the same. Therefore, the concentration of hydronium ions (H<sub>3</sub>O<sup>+</sup>) <em>per unit volume</em> decreases.
+  </div>
+
+  <div class="question" style="background: #f8fafc; border-left: 5px solid #3b82f6; padding: 15px; margin: 15px 0; border-radius: 4px;">
+    <strong>Q19a (NCERT Text Question): How is the concentration of hydroxide ions (OH⁻) affected when excess base is dissolved in a solution of sodium hydroxide?</strong>
+  </div>
+  <div class="answer" style="background: #ecfdf5; border-left: 5px solid #10b981; padding: 15px; margin: 10px 0 25px 0; border-radius: 4px;">
+    <strong>Answer:</strong> When excess base is dissolved in a solution of sodium hydroxide, the amount of OH<sup>-</sup> ions in the solution increases. Consequently, the concentration of hydroxide ions (OH<sup>-</sup>) <em>per unit volume</em> increases, making the solution more basic.
+  </div>
+
+  <div class="question" style="background: #f8fafc; border-left: 5px solid #3b82f6; padding: 15px; margin: 15px 0; border-radius: 4px;">
+    <strong>Q20: Why does distilled water not conduct electricity, whereas rain water does?</strong>
+  </div>
+  <div class="answer" style="background: #ecfdf5; border-left: 5px solid #10b981; padding: 15px; margin: 10px 0 25px 0; border-radius: 4px;">
+    <strong>Answer:</strong> Distilled water is purely covalent and does not contain any free ions to conduct electricity. Rain water, while falling, dissolves atmospheric gases like carbon dioxide and sulphur dioxide to form acids (like carbonic acid). These acids dissociate in water to produce free ions (H<sup>+</sup> and corresponding anions), which conduct electricity.
+  </div>
+
+
+  <!-- TOPIC 4 -->
+  <h2 class="topic-heading" style="background: linear-gradient(90deg, #2563eb, #06b6d4); color: white; padding: 18px 25px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); margin-top: 50px;">TOPIC 4: pH SCALE &amp; IMPORTANCE IN EVERYDAY LIFE</h2>
+  
+  <div style="background: white; padding: 25px; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); margin-bottom: 30px;">
+    <h3 style="color: #2563eb; border-bottom: 2px solid #bfdbfe; padding-bottom: 8px;">4.1 The pH Scale and Universal Indicator</h3>
+    <p>The strength of acids and bases is measured on a scale of numbers from 0 to 14 known as the <strong>pH scale</strong>. The 'p' in pH stands for 'potenz' (German for power), and 'H' stands for Hydrogen ion.</p>
+    <ul>
+      <li>pH = -log[H<sup>+</sup>] or pH = -log[H<sub>3</sub>O<sup>+</sup>]</li>
+      <li><span style="color: #dc2626; font-weight: bold;">Acidic Solution:</span> pH &lt; 7. (Lower pH = Stronger Acid = Higher [H<sup>+</sup>] concentration)</li>
+      <li><span style="color: #16a34a; font-weight: bold;">Neutral Solution:</span> pH = 7. (e.g., Pure distilled water, Neutral salts)</li>
+      <li><span style="color: #2563eb; font-weight: bold;">Basic/Alkaline Solution:</span> pH &gt; 7. (Higher pH = Stronger Base = Lower [H<sup>+</sup>] and higher [OH<sup>-</sup>] concentration)</li>
+    </ul>
+
+    <div class="table-responsive">
+      <table style="text-align: center;">
+        <tbody><tr style="background: #475569; color: white;">
+          <th>pH Value</th>
+          <th>[H<sup>+</sup>] Concentration (mol/L)</th>
+          <th>[OH<sup>-</sup>] Concentration (mol/L)</th>
+          <th>Nature</th>
+        </tr>
+        <tr><td style="font-weight: bold; color: #dc2626;">0</td><td>10<sup>0</sup> (1)</td><td>10<sup>-14</sup></td><td style="background: #fee2e2;">Strongly Acidic</td></tr>
+        <tr><td style="font-weight: bold; color: #f97316;">4</td><td>10<sup>-4</sup></td><td>10<sup>-10</sup></td><td style="background: #ffedd5;">Weakly Acidic</td></tr>
+        <tr><td style="font-weight: bold; color: #16a34a;">7</td><td>10<sup>-7</sup></td><td>10<sup>-7</sup></td><td style="background: #dcfce7;">Neutral</td></tr>
+        <tr><td style="font-weight: bold; color: #06b6d4;">10</td><td>10<sup>-10</sup></td><td>10<sup>-4</sup></td><td style="background: #cffafe;">Weakly Basic</td></tr>
+        <tr><td style="font-weight: bold; color: #4c1d95;">14</td><td>10<sup>-14</sup></td><td>10<sup>0</sup> (1)</td><td style="background: #ede9fe;">Strongly Basic</td></tr>
+      </tbody></table>
+    </div>
+
+    <p><strong>Universal Indicator:</strong> A mixture of several indicators that shows a gradual but well-marked series of color changes over a wide range of pH. It helps determine not just if a substance is acidic or basic, but exactly how strong it is.</p>
+
+    <div style="text-align: center; margin: 30px 0;">
+      <!-- Generating SVG for pH Scale, robust against text sizing -->
+      <svg width="600" height="150" viewBox="0 0 600 150" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="phGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#7f1d1d"></stop>    <!-- pH 0 Dark Red -->
+            <stop offset="14%" stop-color="#ef4444"></stop>   <!-- pH 2 Red -->
+            <stop offset="28%" stop-color="#f97316"></stop>   <!-- pH 4 Orange -->
+            <stop offset="42%" stop-color="#eab308"></stop>   <!-- pH 6 Yellow -->
+            <stop offset="50%" stop-color="#22c55e"></stop>   <!-- pH 7 Green -->
+            <stop offset="64%" stop-color="#06b6d4"></stop>   <!-- pH 9 Cyan/Blue -->
+            <stop offset="78%" stop-color="#3b82f6"></stop>   <!-- pH 11 Blue -->
+            <stop offset="92%" stop-color="#6366f1"></stop>   <!-- pH 13 Indigo -->
+            <stop offset="100%" stop-color="#4c1d95"></stop>  <!-- pH 14 Violet -->
+          </linearGradient>
+        </defs>
+        <rect x="50" y="50" width="500" height="40" fill="url(#phGrad)" rx="5" stroke="#333" stroke-width="2"></rect>
+        
+        <!-- Markers -->
+        <line x1="50" y1="50" x2="50" y2="100" stroke="#333" stroke-width="2"></line>
+        <text x="50" y="120" font-family="Arial" font-size="14px" text-anchor="middle">0</text>
+        
+        <line x1="300" y1="50" x2="300" y2="110" stroke="#333" stroke-width="2"></line>
+        <text x="300" y="130" font-family="Arial" font-size="14px" font-weight="bold" text-anchor="middle">7 (Neutral)</text>
+        
+        <line x1="550" y1="50" x2="550" y2="100" stroke="#333" stroke-width="2"></line>
+        <text x="550" y="120" font-family="Arial" font-size="14px" text-anchor="middle">14</text>
+
+        <!-- Labels -->
+        <text x="150" y="35" font-family="Arial" font-size="14px" font-weight="bold" fill="#dc2626" text-anchor="middle">Increasing Acidic Nature</text>
+        <path d="M 280 30 L 70 30 L 80 25 M 70 30 L 80 35" fill="none" stroke="#dc2626" stroke-width="2"></path>
+
+        <text x="450" y="35" font-family="Arial" font-size="14px" font-weight="bold" fill="#2563eb" text-anchor="middle">Increasing Basic Nature</text>
+        <path d="M 320 30 L 530 30 L 520 25 M 530 30 L 520 35" fill="none" stroke="#2563eb" stroke-width="2"></path>
+      </svg>
+    </div>
+
+    <div class="table-responsive">
+      <table style="text-align: left;">
+        <thead>
+          <tr style="background-color: #3b82f6; color: white;">
+            <th>Substance</th>
+            <th>Approximate pH</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Gastric juices (HCl in stomach)</td><td style="color: #dc2626;">1.0 – 3.0</td></tr>
+          <tr><td>Lemon juice</td><td style="color: #dc2626;">2.2 – 2.4</td></tr>
+          <tr><td>Vinegar</td><td style="color: #f97316;">3.0</td></tr>
+          <tr><td>Acid rain</td><td style="color: #f97316;">Less than 5.6</td></tr>
+          <tr><td>Milk</td><td style="color: #eab308;">6.5</td></tr>
+          <tr><td style="font-weight: bold;">Pure Water / Neutral Salt</td><td style="font-weight: bold; color: #16a34a;">7.0</td></tr>
+          <tr><td>Human Blood</td><td style="color: #06b6d4;">7.36 – 7.42</td></tr>
+          <tr><td>Baking soda solution</td><td style="color: #3b82f6;">8.4</td></tr>
+          <tr><td>Milk of Magnesia</td><td style="color: #6366f1;">10.0</td></tr>
+          <tr><td>Sodium Hydroxide</td><td style="color: #4c1d95;">~14.0</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 style="color: #2563eb; border-bottom: 2px solid #bfdbfe; padding-bottom: 8px; margin-top: 30px;">4.2 Importance of pH in Everyday Life</h3>
+    <ul style="font-size: 1.1em; line-height: 1.8;">
+      <li><strong>Digestive System:</strong> Our stomach produces hydrochloric acid (pH ~1.5 - 2.0) which helps in the digestion of proteins without harming the stomach. During indigestion, excess acid causes pain. Mild bases called <strong>antacids</strong> (like Milk of Magnesia - Mg(OH)<sub>2</sub> or Baking soda - NaHCO<sub>3</sub>) are used to neutralize the excess acid.</li>
+      <li><strong>Tooth Decay:</strong> Tooth enamel is made of calcium phosphate (hydroxyapatite, the hardest substance in the body). It corrodes when the pH in the mouth drops <strong>below 5.5</strong>. Bacteria degrade leftover sugar/food to produce acid. Using basic toothpastes neutralizes this acid and prevents decay.</li>
+      <li><strong>Plants and Soil:</strong> Plants require a specific pH range for healthy growth (close to 7). If soil is too acidic, farmers treat it with <strong>quicklime</strong> (CaO) or <strong>slaked lime</strong> (Ca(OH)<sub>2</sub>). If alkaline, organic matter (manure) or acidic salts are added.</li>
+      <li><strong>Acid Rain:</strong> When rainwater pH falls below <strong>5.6</strong>, it is called acid rain. When it flows into rivers, it lowers the water's pH, threatening aquatic life. Calcium carbonate is sometimes added to acidic lakes to neutralize them. Acid rain also corrodes monuments (like the Taj Mahal made of CaCO<sub>3</sub>).</li>
+      <li><strong>Self Defense by Animals/Plants:</strong> Bee stings and ant stings inject <strong>methanoic acid (formic acid)</strong>, causing severe pain. Applying a mild base like baking soda neutralizes it. Wasp stings are alkaline, so a mild acid like vinegar is applied. Nettle leaf hairs also inject methanoic acid; rubbing dock plant leaves (which are basic) provides relief.</li>
+    </ul>
+
+    <div style="background: #fffbeb; padding: 15px; border: 2px dashed #f59e0b; border-radius: 8px; margin: 20px 0;">
+      <h4 style="margin-top: 0; color: #b45309;">Advanced Concept: Buffer Solutions</h4>
+      <p>A buffer solution is a special aqueous solution that <strong>resists changes in its pH</strong> even when small amounts of strong acid or base are added to it. Human blood is an excellent natural buffer (maintained strictly between 7.35 and 7.45) utilizing the carbonic acid/bicarbonate (H<sub>2</sub>CO<sub>3</sub> / HCO<sub>3</sub><sup>-</sup>) buffer system.</p>
+    </div>
+  </div>
+
+  <h3 style="color: #1e3a8a; border-left: 5px solid #3b82f6; padding-left: 10px; background: #e0e7ff; padding: 10px; border-radius: 4px;">Questions &amp; Answers on Topic 4</h3>
+
+  <div class="question" style="background: #f8fafc; border-left: 5px solid #3b82f6; padding: 15px; margin: 15px 0; border-radius: 4px;">
+    <strong>Q21: Five solutions A, B, C, D and E when tested with universal indicator showed pH as 4, 1, 11, 7 and 9, respectively. Which solution is: (a) neutral? (b) strongly alkaline? (c) strongly acidic? (d) weakly acidic? (e) weakly alkaline? Arrange the pH in increasing order of hydrogen-ion concentration.</strong>
+  </div>
+  <div class="answer" style="background: #ecfdf5; border-left: 5px solid #10b981; padding: 15px; margin: 10px 0 25px 0; border-radius: 4px;">
+    <strong>Answer:</strong><br>
+    (a) Neutral: Solution D (pH 7)<br>
+    (b) Strongly alkaline: Solution C (pH 11)<br>
+    (c) Strongly acidic: Solution B (pH 1)<br>
+    (d) Weakly acidic: Solution A (pH 4)<br>
+    (e) Weakly alkaline: Solution E (pH 9)<br>
+    Increasing order of hydrogen-ion concentration (which means decreasing pH): 11 &lt; 9 &lt; 7 &lt; 4 &lt; 1 (i.e., C &lt; E &lt; D &lt; A &lt; B).
+  </div>
+
+  <div class="question" style="background: #f8fafc; border-left: 5px solid #3b82f6; padding: 15px; margin: 15px 0; border-radius: 4px;">
+    <strong>Q22: A milkman adds a very small amount of baking soda to fresh milk. (a) Why does he shift the pH of the fresh milk from 6 to slightly alkaline? (b) Why does this milk take a long time to set as curd?</strong>
+  </div>
+  <div class="answer" style="background: #ecfdf5; border-left: 5px solid #10b981; padding: 15px; margin: 10px 0 25px 0; border-radius: 4px;">
+    <strong>Answer:</strong> (a) The milkman shifts the pH to slightly alkaline to prevent the milk from spoiling easily. Bacteria produce lactic acid which turns milk sour; the added baking soda neutralizes this acid, preserving the milk longer.<br>
+    (b) It takes a longer time to set as curd because the lactic acid produced by lactobacillus bacteria first has to neutralize the added alkali (baking soda) before the pH can drop low enough for the milk to coagulate into curd.
+  </div>
+
+  <div class="question" style="background: #f8fafc; border-left: 5px solid #3b82f6; padding: 15px; margin: 15px 0; border-radius: 4px;">
+    <strong>Q23: Under what soil condition do you think a farmer would treat the soil of his fields with quick lime (calcium oxide) or slaked lime (calcium hydroxide) or chalk (calcium carbonate)?</strong>
+  </div>
+  <div class="answer" style="background: #ecfdf5; border-left: 5px solid #10b981; padding: 15px; margin: 10px 0 25px 0; border-radius: 4px;">
+    <strong>Answer:</strong> A farmer will treat the soil with these calcium compounds (which are basic in nature) when the soil is too <strong>acidic</strong> (pH &lt; 7). The bases neutralize the excess acid and make the soil suitable for crop growth.
+  </div>
+
+  <div class="question" style="background: #f8fafc; border-left: 5px solid #3b82f6; padding: 15px; margin: 15px 0; border-radius: 4px;">
+    <strong>Q24: You have two solutions, A and B. The pH of solution A is 6 and pH of solution B is 8. Which solution has more hydrogen ion concentration? Which of this is acidic and which one is basic?</strong>
+  </div>
+  <div class="answer" style="background: #ecfdf5; border-left: 5px solid #10b981; padding: 15px; margin: 10px 0 25px 0; border-radius: 4px;">
+    <strong>Answer:</strong> Solution A (pH = 6) has a higher hydrogen ion concentration than Solution B (pH = 8). Since pH &lt; 7 is acidic and pH &gt; 7 is basic, Solution A is acidic and Solution B is basic.
+  </div>
+  
+  <div class="question" style="background: #f8fafc; border-left: 5px solid #3b82f6; padding: 15px; margin: 15px 0; border-radius: 4px;">
+    <strong>Q24a (NCERT Text Question): Do basic solutions also have H⁺(aq) ions? If yes, then why are these basic?</strong>
+  </div>
+  <div class="answer" style="background: #ecfdf5; border-left: 5px solid #10b981; padding: 15px; margin: 10px 0 25px 0; border-radius: 4px;">
+    <strong>Answer:</strong> Yes, basic solutions also have H<sup>+</sup>(aq) ions because of the self-ionization of water (H<sub>2</sub>O ↔ H<sup>+</sup> + OH<sup>-</sup>). However, they are basic because the concentration of hydroxide ions [OH<sup>-</sup>] is much greater than the concentration of hydrogen ions [H<sup>+</sup>].
+  </div>
+
+  <div class="question" style="background: #f8fafc; border-left: 5px solid #3b82f6; padding: 15px; margin: 15px 0; border-radius: 4px;">
+    <strong>Q24b (NCERT Text Question): Fresh milk has a pH of 6. How do you think the pH will change as it turns into curd? Explain your answer.</strong>
+  </div>
+  <div class="answer" style="background: #ecfdf5; border-left: 5px solid #10b981; padding: 15px; margin: 10px 0 25px 0; border-radius: 4px;">
+    <strong>Answer:</strong> The pH will decrease (it will become less than 6). This is because when milk turns into curd, lactobacillus bacteria convert the lactose present in milk into lactic acid. The production of lactic acid increases the H<sup>+</sup> ion concentration, thus lowering the pH.
+  </div>
+
+  <div class="question" style="background: #f8fafc; border-left: 5px solid #3b82f6; padding: 15px; margin: 15px 0; border-radius: 4px;">
+    <strong>Q25: Why does bee sting cause pain and irritation? Rubbing of baking soda on the sting area gives relief. How?</strong>
+  </div>
+  <div class="answer" style="background: #ecfdf5; border-left: 5px solid #10b981; padding: 15px; margin: 10px 0 25px 0; border-radius: 4px;">
+    <strong>Answer:</strong> A bee sting injects an acidic liquid (methanoic/formic acid) into the skin, causing pain and irritation. Rubbing a mild base like baking soda (NaHCO<sub>3</sub>) on the stung area neutralizes the acidic liquid, providing relief.
+  </div>
+
+
+  <!-- TOPIC 5 -->
+  <h2 class="topic-heading" style="background: linear-gradient(90deg, #2563eb, #06b6d4); color: white; padding: 18px 25px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); margin-top: 50px;">TOPIC 5: SALTS AND CHEMICALS FROM COMMON SALT</h2>
+  
+  <div style="background: white; padding: 25px; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); margin-bottom: 30px;">
+    
+    <h3 style="color: #2563eb; border-bottom: 2px solid #bfdbfe; padding-bottom: 8px;">5.1 Salts and their pH (Concept of Salt Hydrolysis)</h3>
+    <p>Salts are ionic compounds formed by the neutralization reaction between an acid and a base. Salts having common acidic or basic radicals belong to the same <strong>family</strong> (e.g., NaCl, Na<sub>2</sub>SO<sub>4</sub> are sodium salts; NaCl, KCl are chloride salts).</p>
+    <p>When dissolved in water, salts can undergo <em>hydrolysis</em> (reaction with water) making the solution acidic, basic, or neutral.</p>
+    
+    <div class="table-responsive">
+      <table style="text-align: left;">
+        <tbody><tr style="background: #475569; color: white;">
+          <th>Type of Salt</th>
+          <th>Parent Acid &amp; Base</th>
+          <th>Nature of Solution</th>
+          <th>pH</th>
+          <th>Examples</th>
+        </tr>
+        <tr>
+          <td style="font-weight: bold;">Neutral Salt</td>
+          <td>Strong Acid + Strong Base</td>
+          <td>Neutral (No hydrolysis)</td>
+          <td style="color: #16a34a; font-weight: bold;">= 7</td>
+          <td>NaCl, KNO<sub>3</sub>, Na<sub>2</sub>SO<sub>4</sub></td>
+        </tr>
+        <tr>
+          <td style="font-weight: bold;">Acidic Salt</td>
+          <td>Strong Acid + Weak Base</td>
+          <td>Acidic (Cation hydrolysis yields H<sup>+</sup>)</td>
+          <td style="color: #dc2626; font-weight: bold;">&lt; 7</td>
+          <td>NH<sub>4</sub>Cl, (NH<sub>4</sub>)<sub>2</sub>SO<sub>4</sub>, AlCl<sub>3</sub></td>
+        </tr>
+        <tr>
+          <td style="font-weight: bold;">Basic Salt</td>
+          <td>Weak Acid + Strong Base</td>
+          <td>Basic (Anion hydrolysis yields OH<sup>-</sup>)</td>
+          <td style="color: #2563eb; font-weight: bold;">&gt; 7</td>
+          <td>Na<sub>2</sub>CO<sub>3</sub>, CH<sub>3</sub>COONa, NaHCO<sub>3</sub></td>
+        </tr>
+      </tbody></table>
+    </div>
+
+    <h3 style="color: #2563eb; border-bottom: 2px solid #bfdbfe; padding-bottom: 8px; margin-top: 30px;">5.2 Common Salt (Sodium Chloride - NaCl)</h3>
+    <p>Formed by the reaction of NaOH and HCl. Sea water contains many salts; NaCl is separated by evaporation. Underground deposits of large crystals are called <strong>Rock Salt</strong>, often brown due to impurities (mined like coal). NaCl is an essential raw material for various chemical compounds.</p>
+
+    <h3 style="color: #2563eb; border-bottom: 2px solid #bfdbfe; padding-bottom: 8px; margin-top: 30px;">5.3 Summary Chart of Chemicals Derived from Common Salt</h3>
+    <div class="table-responsive">
+      <table style="font-size: 0.95em;">
+        <tbody><tr style="background: #3b82f6; color: white;">
+          <th>Chemical Name</th>
+          <th>Formula</th>
+          <th>Preparation Method</th>
+          <th>Major Uses</th>
+        </tr>
+        <tr>
+          <td style="font-weight: bold;">Sodium Hydroxide (Caustic Soda)</td>
+          <td style="color: #1e3a8a;">NaOH</td>
+          <td>Chlor-Alkali Process (Electrolysis of Brine)</td>
+          <td>Soaps, detergents, paper making, artificial fibers.</td>
+        </tr>
+        <tr>
+          <td style="font-weight: bold;">Bleaching Powder</td>
+          <td style="color: #1e3a8a;">CaOCl<sub>2</sub></td>
+          <td>Action of Cl<sub>2</sub> on dry slaked lime Ca(OH)<sub>2</sub></td>
+          <td>Bleaching cotton/wood pulp, disinfecting water, oxidising agent.</td>
+        </tr>
+        <tr>
+          <td style="font-weight: bold;">Baking Soda</td>
+          <td style="color: #1e3a8a;">NaHCO<sub>3</sub></td>
+          <td>Solvay process (NaCl + H<sub>2</sub>O + CO<sub>2</sub> + NH<sub>3</sub>)</td>
+          <td>Baking powder, antacids, fire extinguishers.</td>
+        </tr>
+        <tr>
+          <td style="font-weight: bold;">Washing Soda</td>
+          <td style="color: #1e3a8a;">Na<sub>2</sub>CO<sub>3</sub> · 10H<sub>2</sub>O</td>
+          <td>Heating NaHCO<sub>3</sub>, then recrystallization.</td>
+          <td>Glass/soap/paper industry, removing permanent hardness of water.</td>
+        </tr>
+      </tbody></table>
+    </div>
+
+    <h3 style="color: #2563eb; border-bottom: 2px solid #bfdbfe; padding-bottom: 8px; margin-top: 30px;">5.4 Sodium Hydroxide (NaOH) - Chlor-Alkali Process</h3>
+    <p>When electricity is passed through an aqueous solution of sodium chloride (called <strong>brine</strong>), it decomposes to form sodium hydroxide. The process is called the <span style="font-weight: bold; color: #06b6d4;">Chlor-Alkali process</span> because of the products formed: chlor for chlorine and alkali for NaOH.</p>
+    <div style="background: #f1f5f9; padding: 15px; font-family: monospace; font-size: 1.1em; text-align: center; overflow-x: auto;">
+      2NaCl(aq) + 2H<sub>2</sub>O(l) → <small>(Electricity)</small> 2NaOH(aq) + Cl<sub>2</sub>(g)↑ + H<sub>2</sub>(g)↑
+    </div>
+    <ul>
+      <li><strong>At Anode (+):</strong> Chlorine gas (Cl<sub>2</sub>) is liberated. Used in water treatment, swimming pools, PVC, CFCs, bleaching powder.</li>
+      <li><strong>At Cathode (-):</strong> Hydrogen gas (H<sub>2</sub>) is liberated. Used as fuel, in margarine, and for making ammonia for fertilizers.</li>
+      <li><strong>Near Cathode:</strong> Sodium hydroxide (NaOH) solution is formed. Used for de-greasing metals, soaps, detergents, paper making, and artificial fibers.</li>
+    </ul>
+
+    <div style="text-align: center; margin: 30px 0;">
+      <!-- Generating SVG for Chlor-Alkali scaling proof -->
+      <svg width="500" height="350" viewBox="0 0 500 350" xmlns="http://www.w3.org/2000/svg">
+        <!-- Container -->
+        <rect x="50" y="50" width="400" height="250" fill="#f8fafc" stroke="#333" stroke-width="3" rx="10"></rect>
+        <line x1="50" y1="100" x2="450" y2="100" stroke="#333" stroke-dasharray="5,5"></line>
+        <text x="250" y="130" font-family="Arial" font-size="14px" fill="#3b82f6" text-anchor="middle">Brine (NaCl + H2O)</text>
+        
+        <!-- Membrane -->
+        <line x1="250" y1="100" x2="250" y2="300" stroke="#94a3b8" stroke-width="6" stroke-dasharray="10,5"></line>
+        <text x="255" y="280" font-family="Arial" font-size="12px" fill="#64748b" transform="rotate(-90 255,280)">Ion Exchange Membrane</text>
+
+        <!-- Anode -->
+        <rect x="120" y="80" width="20" height="200" fill="#cbd5e1" stroke="#333"></rect>
+        <text x="130" y="70" font-family="Arial" font-size="16px" font-weight="bold" text-anchor="middle">+</text>
+        <text x="130" y="40" font-family="Arial" font-size="14px" text-anchor="middle">Anode</text>
+        <!-- Cl2 bubbles -->
+        <circle cx="130" cy="180" r="5" fill="none" stroke="#333"></circle><circle cx="130" cy="150" r="6" fill="none" stroke="#333"></circle><circle cx="130" cy="120" r="7" fill="none" stroke="#333"></circle>
+        <text x="90" y="110" font-family="Arial" font-size="14px" fill="#16a34a" font-weight="bold">Cl2(g)</text>
+
+        <!-- Cathode -->
+        <rect x="360" y="80" width="20" height="200" fill="#cbd5e1" stroke="#333"></rect>
+        <text x="370" y="70" font-family="Arial" font-size="16px" font-weight="bold" text-anchor="middle">-</text>
+        <text x="370" y="40" font-family="Arial" font-size="14px" text-anchor="middle">Cathode</text>
+        <!-- H2 bubbles -->
+        <circle cx="370" cy="190" r="5" fill="none" stroke="#333"></circle><circle cx="370" cy="160" r="6" fill="none" stroke="#333"></circle><circle cx="370" cy="130" r="7" fill="none" stroke="#333"></circle>
+        <text x="410" y="120" font-family="Arial" font-size="14px" fill="#dc2626" font-weight="bold" text-anchor="middle">H2(g)</text>
+        <text x="410" y="250" font-family="Arial" font-size="14px" fill="#9333ea" font-weight="bold" text-anchor="middle">NaOH(aq)</text>
+        
+        <!-- Ions -->
+        <text x="180" y="200" font-family="Arial" font-size="16px" fill="#0ea5e9" text-anchor="middle">Na+</text>
+        <path d="M 210 195 L 240 195 L 235 190 M 240 195 L 235 200" fill="none" stroke="#0ea5e9" stroke-width="2"></path>
+        
+        <text x="170" y="240" font-family="Arial" font-size="16px" fill="#16a34a" text-anchor="middle">Cl-</text>
+        <text x="300" y="240" font-family="Arial" font-size="16px" fill="#dc2626" text-anchor="middle">OH-</text>
+      </svg>
+    </div>
+
+    <h3 style="color: #2563eb; border-bottom: 2px solid #bfdbfe; padding-bottom: 8px; margin-top: 30px;">5.5 Bleaching Powder (CaOCl<sub>2</sub>)</h3>
+    <p>Produced by the action of chlorine gas on dry slaked lime (Ca(OH)<sub>2</sub>).</p>
+    <div style="background: #f1f5f9; padding: 10px; font-family: monospace; font-size: 1.1em; text-align: center; overflow-x: auto;">
+      Ca(OH)<sub>2</sub>(s) + Cl<sub>2</sub>(g) → CaOCl<sub>2</sub>(s) + H<sub>2</sub>O(l)
+    </div>
+    <ul>
+      <li><strong>Uses:</strong> Bleaching cotton and linen in the textile industry, bleaching wood pulp in paper factories, oxidizing agent in chemical industries, and disinfecting drinking water to make it free of germs.</li>
+    </ul>
+
+    <h3 style="color: #2563eb; border-bottom: 2px solid #bfdbfe; padding-bottom: 8px; margin-top: 30px;">5.6 Baking Soda vs Baking Powder vs Washing Soda</h3>
+    
+    <div style="background: #fffbeb; padding: 15px; border: 2px dashed #f59e0b; border-radius: 8px; margin: 20px 0;">
+      <h4 style="margin-top: 0; color: #b45309;">Advanced Detail: The Solvay Process (Preparation of Baking Soda)</h4>
+      <p>Baking Soda (NaHCO<sub>3</sub>) is manufactured on a large scale by reacting cold and concentrated sodium chloride (brine) with ammonia and carbon dioxide.</p>
+      <div style="font-family: monospace; font-size: 1.05em; background: #fef3c7; padding: 10px; border-radius: 4px; overflow-x: auto;">NaCl + H<sub>2</sub>O + CO<sub>2</sub> + NH<sub>3</sub> → NH<sub>4</sub>Cl(aq) + NaHCO<sub>3</sub>(s)↓</div>
+      <p>NaHCO<sub>3</sub> precipitates out because it is sparingly soluble in water. It is then filtered, dried, and used as baking soda.</p>
+    </div>
+
+    <div class="table-responsive">
+      <table style="font-size: 0.95em;">
+        <tbody><tr style="background: #0ea5e9; color: white;">
+          <th>Aspect</th>
+          <th>Baking Soda</th>
+          <th>Baking Powder</th>
+          <th>Washing Soda</th>
+        </tr>
+        <tr>
+          <td style="font-weight: bold;">Chemical Name</td>
+          <td>Sodium Hydrogencarbonate</td>
+          <td>Mixture of Sodium Hydrogencarbonate + Mild Edible Acid (Tartaric Acid)</td>
+          <td>Sodium Carbonate Decahydrate</td>
+        </tr>
+        <tr>
+          <td style="font-weight: bold;">Formula</td>
+          <td>NaHCO<sub>3</sub></td>
+          <td>NaHCO<sub>3</sub> + H<sup>+</sup> (from acid)</td>
+          <td>Na<sub>2</sub>CO<sub>3</sub> · 10H<sub>2</sub>O</td>
+        </tr>
+        <tr>
+          <td style="font-weight: bold;">Reaction on Heating</td>
+          <td>2NaHCO<sub>3</sub> → Na<sub>2</sub>CO<sub>3</sub> + H<sub>2</sub>O + CO<sub>2</sub> (Leaves bitter Na<sub>2</sub>CO<sub>3</sub>)</td>
+          <td>NaHCO<sub>3</sub> + H<sup>+</sup> → CO<sub>2</sub> + H<sub>2</sub>O + Sodium salt of acid (Pleasant taste)</td>
+          <td>Loses water of crystallization to form soda ash (Na<sub>2</sub>CO<sub>3</sub>)</td>
+        </tr>
+        <tr>
+          <td style="font-weight: bold;">Specific Uses</td>
+          <td>Antacid, making baking powder, in soda-acid fire extinguishers.</td>
+          <td>Making cakes and breads soft and spongy.</td>
+          <td>Glass, soap, paper industries; removing permanent hardness of water; cleaning agent for domestic purposes.</td>
+        </tr>
+      </tbody></table>
+    </div>
+
+  </div>
+
+  <h3 style="color: #1e3a8a; border-left: 5px solid #3b82f6; padding-left: 10px; background: #e0e7ff; padding: 10px; border-radius: 4px;">Questions &amp; Answers on Topic 5</h3>
+
+  <div class="question" style="background: #f8fafc; border-left: 5px solid #3b82f6; padding: 15px; margin: 15px 0; border-radius: 4px;">
+    <strong>Q26: What is the chemical name and formula of bleaching powder? How is it prepared? Give its two uses.</strong>
+  </div>
+  <div class="answer" style="background: #ecfdf5; border-left: 5px solid #10b981; padding: 15px; margin: 10px 0 25px 0; border-radius: 4px;">
+    <strong>Answer:</strong> Chemical name: Calcium oxychloride. Formula: CaOCl<sub>2</sub>.<br>
+    It is prepared by passing chlorine gas over dry slaked lime.<br>
+    Ca(OH)<sub>2</sub> + Cl<sub>2</sub> → CaOCl<sub>2</sub> + H<sub>2</sub>O<br>
+    <strong>Uses:</strong> (i) Disinfecting drinking water supply. (ii) Bleaching cotton and linen in textile factories.
+  </div>
+
+  <div class="question" style="background: #f8fafc; border-left: 5px solid #3b82f6; padding: 15px; margin: 15px 0; border-radius: 4px;">
+    <strong>Q26a (NCERT Text Question): Name the substance which on treatment with chlorine yields bleaching powder.</strong>
+  </div>
+  <div class="answer" style="background: #ecfdf5; border-left: 5px solid #10b981; padding: 15px; margin: 10px 0 25px 0; border-radius: 4px;">
+    <strong>Answer:</strong> Dry slaked lime, Ca(OH)<sub>2</sub>.
+  </div>
+
+  <div class="question" style="background: #f8fafc; border-left: 5px solid #3b82f6; padding: 15px; margin: 15px 0; border-radius: 4px;">
+    <strong>Q26b (NCERT Text Question): Name the sodium compound which is used for softening hard water.</strong>
+  </div>
+  <div class="answer" style="background: #ecfdf5; border-left: 5px solid #10b981; padding: 15px; margin: 10px 0 25px 0; border-radius: 4px;">
+    <strong>Answer:</strong> Washing soda (Sodium carbonate decahydrate, Na<sub>2</sub>CO<sub>3</sub> · 10H<sub>2</sub>O).
+  </div>
+
+  <div class="question" style="background: #f8fafc; border-left: 5px solid #3b82f6; padding: 15px; margin: 15px 0; border-radius: 4px;">
+    <strong>Q26c (NCERT Text Question): Give two important uses of washing soda and baking soda.</strong>
+  </div>
+  <div class="answer" style="background: #ecfdf5; border-left: 5px solid #10b981; padding: 15px; margin: 10px 0 25px 0; border-radius: 4px;">
+    <strong>Answer:</strong><br>
+    <strong>Washing Soda:</strong> 1. Used in glass, soap, and paper industries. 2. Used for removing permanent hardness of water.<br>
+    <strong>Baking Soda:</strong> 1. Used as an ingredient in antacids to neutralize excess stomach acid. 2. Used in soda-acid fire extinguishers.
+  </div>
+
+  <div class="question" style="background: #f8fafc; border-left: 5px solid #3b82f6; padding: 15px; margin: 15px 0; border-radius: 4px;">
+    <strong>Q27: "Sodium hydrogencarbonate is a basic salt". Justify the statement. How is it converted into washing soda? Explain.</strong>
+  </div>
+  <div class="answer" style="background: #ecfdf5; border-left: 5px solid #10b981; padding: 15px; margin: 10px 0 25px 0; border-radius: 4px;">
+    <strong>Answer:</strong> Sodium hydrogencarbonate (NaHCO<sub>3</sub>) is a salt formed from a strong base (NaOH) and a weak acid (H<sub>2</sub>CO<sub>3</sub> - carbonic acid). Therefore, its aqueous solution is basic in nature. (Hydrolysis of HCO<sub>3</sub><sup>-</sup> yields OH<sup>-</sup>).<br>
+    It is converted into washing soda by heating it to form sodium carbonate, followed by recrystallization.<br>
+    Step 1 (Heating): 2NaHCO<sub>3</sub> → <small>(Heat)</small> Na<sub>2</sub>CO<sub>3</sub> + H<sub>2</sub>O + CO<sub>2</sub><br>
+    Step 2 (Recrystallization): Na<sub>2</sub>CO<sub>3</sub> + 10H<sub>2</sub>O → Na<sub>2</sub>CO<sub>3</sub> · 10H<sub>2</sub>O (Washing Soda)
+  </div>
+
+  <div class="question" style="background: #f8fafc; border-left: 5px solid #3b82f6; padding: 15px; margin: 15px 0; border-radius: 4px;">
+    <strong>Q28: For making cake, baking powder is taken. If at home your mother uses baking soda instead of baking powder in cake:<br>
+    (a) How will it affect the taste of the cake and why?<br>
+    (b) How can baking soda be converted into baking powder?<br>
+    (c) What is the role of tartaric acid added to baking soda?</strong>
+  </div>
+  <div class="answer" style="background: #ecfdf5; border-left: 5px solid #10b981; padding: 15px; margin: 10px 0 25px 0; border-radius: 4px;">
+    <strong>Answer:</strong> (a) The cake will taste bitter. This is because baking soda (NaHCO<sub>3</sub>) on heating decomposes to form sodium carbonate (Na<sub>2</sub>CO<sub>3</sub>), which has a bitter taste.<br>
+    (b) Baking soda can be converted to baking powder by mixing it with a mild edible acid like tartaric acid.<br>
+    (c) Tartaric acid provides H<sup>+</sup> ions which react with the bitter sodium carbonate to form a pleasant-tasting sodium tartrate salt, thus neutralizing the bitter taste. The CO<sub>2</sub> evolved during the reaction makes the cake soft and spongy.
+  </div>
+
+  <div class="question" style="background: #f8fafc; border-left: 5px solid #3b82f6; padding: 15px; margin: 15px 0; border-radius: 4px;">
+    <strong>Q29: Identify the compound X on the basis of the reactions given below. Also, write the name and chemical formulae of A, B and C.<br>
+    X + Zn → A + H<sub>2</sub><br>
+    X + HCl → B + H<sub>2</sub>O<br>
+    X + CH<sub>3</sub>COOH → C + H<sub>2</sub>O</strong>
+  </div>
+  <div class="answer" style="background: #ecfdf5; border-left: 5px solid #10b981; padding: 15px; margin: 10px 0 25px 0; border-radius: 4px;">
+    <strong>Answer:</strong> Compound X is a strong base that reacts with an amphoteric metal, a strong acid, and a weak acid. X is Sodium Hydroxide (NaOH).<br>
+    A = Sodium zincate (Na<sub>2</sub>ZnO<sub>2</sub>)<br>
+    B = Sodium chloride (NaCl)<br>
+    C = Sodium acetate (CH<sub>3</sub>COONa)
+  </div>
+
+  <div class="question" style="background: #f8fafc; border-left: 5px solid #3b82f6; padding: 15px; margin: 15px 0; border-radius: 4px;">
+    <strong>Q30: In one of the industrial processes used for manufacture of sodium hydroxide, a gas X is formed as by product. The gas X reacts with lime water to give a compound Y which is used as a bleaching agent in chemical industry. Identify X and Y giving the chemical equation of the reactions involved.</strong>
+  </div>
+  <div class="answer" style="background: #ecfdf5; border-left: 5px solid #10b981; padding: 15px; margin: 10px 0 25px 0; border-radius: 4px;">
+    <strong>Answer:</strong> The industrial process is the Chlor-Alkali process. The gas X formed at the anode is Chlorine (Cl<sub>2</sub>).<br>
+    Chlorine reacts with dry slaked lime (lime water is its aqueous suspension) to form bleaching powder. So, Y is Calcium oxychloride (CaOCl<sub>2</sub>).<br>
+    Equation 1: 2NaCl + 2H<sub>2</sub>O → <small>(Electrolysis)</small> 2NaOH + Cl<sub>2</sub> + H<sub>2</sub><br>
+    Equation 2: Ca(OH)<sub>2</sub> + Cl<sub>2</sub> → CaOCl<sub>2</sub> + H<sub>2</sub>O
+  </div>
+
+
+  <!-- TOPIC 6 -->
+  <h2 class="topic-heading" style="background: linear-gradient(90deg, #2563eb, #06b6d4); color: white; padding: 18px 25px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); margin-top: 50px;">TOPIC 6: WATER OF CRYSTALLIZATION &amp; PLASTER OF PARIS</h2>
+  
+  <div style="background: white; padding: 25px; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); margin-bottom: 30px;">
+    <h3 style="color: #2563eb; border-bottom: 2px solid #bfdbfe; padding-bottom: 8px;">6.1 Water of Crystallization</h3>
+    <p>Water of crystallization is the fixed number of water molecules chemically attached to each formula unit of a salt in its crystalline form. It imparts color and shape to the crystals.</p>
+    <ul>
+      <li><strong>Blue Vitriol (Copper sulphate):</strong> CuSO<sub>4</sub> · 5H<sub>2</sub>O (Contains 5 molecules of water. Blue in color).</li>
+      <li><strong>Green Vitriol (Ferrous sulphate):</strong> FeSO<sub>4</sub> · 7H<sub>2</sub>O (Contains 7 molecules of water. Pale green).</li>
+      <li><strong>Washing Soda:</strong> Na<sub>2</sub>CO<sub>3</sub> · 10H<sub>2</sub>O (Contains 10 molecules of water).</li>
+      <li><strong>Gypsum:</strong> CaSO<sub>4</sub> · 2H<sub>2</sub>O (Contains 2 molecules of water).</li>
+    </ul>
+
+    <p><strong>Action of Heat:</strong> On heating, hydrated salts lose their water of crystallization and turn into anhydrous powdery salts, losing their color. This process is reversible upon adding water.</p>
+    <div style="background: #f1f5f9; padding: 10px; font-family: monospace; font-size: 1.1em; text-align: center; overflow-x: auto;">
+      CuSO<sub>4</sub> · 5H<sub>2</sub>O (Blue) → <small>(Heat)</small> CuSO<sub>4</sub> (White) + 5H<sub>2</sub>O
+    </div>
+
+    <h3 style="color: #2563eb; border-bottom: 2px solid #bfdbfe; padding-bottom: 8px; margin-top: 30px;">6.1a Advanced Properties: Efflorescence, Deliquescence &amp; Hygroscopy</h3>
+    <div class="table-responsive">
+      <table style="text-align: left;">
+        <tbody><tr style="background: #475569; color: white;">
+          <th>Property</th>
+          <th>Definition</th>
+          <th>Examples</th>
+        </tr>
+        <tr>
+          <td style="font-weight: bold; background: #f8fafc;">Efflorescence</td>
+          <td style="background: #f8fafc;">The phenomenon where a hydrated salt loses its water of crystallization (partially or completely) when exposed to dry air.</td>
+          <td style="background: #f8fafc;">Washing soda (Na<sub>2</sub>CO<sub>3</sub>·10H<sub>2</sub>O) loses 9 water molecules to become Na<sub>2</sub>CO<sub>3</sub>·H<sub>2</sub>O.</td>
+        </tr>
+        <tr>
+          <td style="font-weight: bold;">Deliquescence</td>
+          <td>The phenomenon where a substance absorbs moisture from the air and dissolves in it to form an aqueous solution.</td>
+          <td>NaOH pellets, MgCl<sub>2</sub>, CaCl<sub>2</sub>.</td>
+        </tr>
+        <tr>
+          <td style="font-weight: bold; background: #f8fafc;">Hygroscopy</td>
+          <td style="background: #f8fafc;">Substances that absorb moisture from the air but <strong>do not dissolve</strong> or change their physical state to liquid. Used as drying agents.</td>
+          <td style="background: #f8fafc;">Concentrated H<sub>2</sub>SO<sub>4</sub>, Quicklime (CaO), Anhydrous CaCl<sub>2</sub>.</td>
+        </tr>
+      </tbody></table>
+    </div>
+
+    <h3 style="color: #2563eb; border-bottom: 2px solid #bfdbfe; padding-bottom: 8px; margin-top: 30px;">6.2 Comparison: Gypsum vs Plaster of Paris</h3>
+    <div class="table-responsive">
+      <table>
+        <tbody><tr style="background: #9333ea; color: white;">
+          <th>Property</th>
+          <th>Gypsum</th>
+          <th>Plaster of Paris (POP)</th>
+        </tr>
+        <tr>
+          <td style="font-weight: bold;">Chemical Formula</td>
+          <td>CaSO<sub>4</sub> · 2H<sub>2</sub>O</td>
+          <td>CaSO<sub>4</sub> · ½H<sub>2</sub>O</td>
+        </tr>
+        <tr>
+          <td style="font-weight: bold;">Physical State</td>
+          <td>Hard solid mass</td>
+          <td>White powder</td>
+        </tr>
+        <tr>
+          <td style="font-weight: bold;">Interconversion</td>
+          <td>Forms POP on heating precisely at 373 K.</td>
+          <td>Forms Gypsum on adding water (sets in 10-15 mins).</td>
+        </tr>
+      </tbody></table>
+    </div>
+
+    <h3 style="color: #2563eb; border-bottom: 2px solid #bfdbfe; padding-bottom: 8px; margin-top: 30px;">6.3 Plaster of Paris (CaSO<sub>4</sub> · ½H<sub>2</sub>O)</h3>
+    <p>Chemical name: Calcium Sulphate Hemihydrate. It is a white powder.</p>
+    <p><strong>Preparation:</strong> Prepared by carefully heating gypsum (CaSO<sub>4</sub> · 2H<sub>2</sub>O) at exactly <strong>100°C (373 K)</strong> in a kiln. At this temperature, it loses 1.5 molecules of water.</p>
+    <div style="background: #f1f5f9; padding: 10px; font-family: monospace; font-size: 1.1em; text-align: center; overflow-x: auto;">
+      CaSO<sub>4</sub> · 2H<sub>2</sub>O → <small>(373 K)</small> CaSO<sub>4</sub> · ½H<sub>2</sub>O + 1½H<sub>2</sub>O
+    </div>
+    <p><span style="color: #dc2626; font-weight: bold;">Note:</span> The temperature must be strictly controlled. If heated above 373 K, all water is lost, and anhydrous calcium sulphate (CaSO<sub>4</sub>) is formed, which is known as <strong>dead burnt plaster</strong> and has no setting properties.</p>
+    
+    <p><strong>Setting of Plaster of Paris:</strong> When mixed with water, it absorbs water and forms a hard solid mass within 10-15 minutes by reverting back to gypsum.</p>
+    <div style="background: #f1f5f9; padding: 10px; font-family: monospace; font-size: 1.1em; text-align: center; overflow-x: auto;">
+      CaSO<sub>4</sub> · ½H<sub>2</sub>O + 1½H<sub>2</sub>O → CaSO<sub>4</sub> · 2H<sub>2</sub>O (Hard mass)
+    </div>
+    
+    <ul>
+      <li><strong>Uses:</strong> Used by doctors for setting fractured bones in the right position, making casts for dentistry, making toys, decorative materials, fire-proofing materials, and making surfaces smooth before painting (wall putty).</li>
+    </ul>
+  </div>
+
+  <h3 style="color: #1e3a8a; border-left: 5px solid #3b82f6; padding-left: 10px; background: #e0e7ff; padding: 10px; border-radius: 4px;">Questions &amp; Answers on Topic 6</h3>
+
+  <div class="question" style="background: #f8fafc; border-left: 5px solid #3b82f6; padding: 15px; margin: 15px 0; border-radius: 4px;">
+    <strong>Q31: What is meant by ‘water of crystallisation’ of a substance? Describe an activity to show that blue copper sulphate crystals contain water of crystallisation.</strong>
+  </div>
+  <div class="answer" style="background: #ecfdf5; border-left: 5px solid #10b981; padding: 15px; margin: 10px 0 25px 0; border-radius: 4px;">
+    <strong>Answer:</strong> The fixed number of water molecules chemically attached to one formula unit of a salt is called water of crystallization.<br>
+    <strong>Activity:</strong> Take 2g of blue copper sulphate crystals (CuSO<sub>4</sub> · 5H<sub>2</sub>O) in a dry boiling tube. Heat the boiling tube over a burner. <br>
+    <strong>Observation:</strong> The blue colour of the crystals disappears and a white powder (anhydrous CuSO<sub>4</sub>) is formed. Droplets of water are seen condensing on the cooler, upper inner walls of the test tube. <br>
+    If we add 2-3 drops of water to the white powder, the blue colour is restored. This proves that the blue crystals contained water of crystallization.
+  </div>
+
+  <div class="question" style="background: #f8fafc; border-left: 5px solid #3b82f6; padding: 15px; margin: 15px 0; border-radius: 4px;">
+    <strong>Q32: Plaster of Paris should be stored in a moisture-proof container. Explain why?</strong>
+  </div>
+  <div class="answer" style="background: #ecfdf5; border-left: 5px solid #10b981; padding: 15px; margin: 10px 0 25px 0; border-radius: 4px;">
+    <strong>Answer:</strong> Plaster of Paris readily absorbs moisture (water) from the atmosphere. Upon absorbing moisture, it hydrates and sets into a hard solid mass called gypsum, losing its properties. Therefore, to prevent it from setting prematurely, it must be stored in a moisture-proof container.
+  </div>
+
+  <div class="question" style="background: #f8fafc; border-left: 5px solid #3b82f6; padding: 15px; margin: 15px 0; border-radius: 4px;">
+    <strong>Q33: A sulphate salt of Group 2 element of the Periodic Table is a white, soft substance, which can be moulded into different shapes by making its dough. When this compound is left in open for some time, it becomes a solid mass and cannot be used for moulding purposes. Identify the sulphate salt and why does it show such a behaviour? Give the reaction involved.</strong>
+  </div>
+  <div class="answer" style="background: #ecfdf5; border-left: 5px solid #10b981; padding: 15px; margin: 10px 0 25px 0; border-radius: 4px;">
+    <strong>Answer:</strong> The sulphate salt is Plaster of Paris (Calcium sulphate hemihydrate, CaSO<sub>4</sub> · ½H<sub>2</sub>O). Calcium is a Group 2 element. It can be moulded into shapes. When left in the open, it absorbs moisture from the air and sets into a hard mass called gypsum (CaSO<sub>4</sub> · 2H<sub>2</sub>O).<br>
+    Reaction: CaSO<sub>4</sub> · ½H<sub>2</sub>O + 1½H<sub>2</sub>O → CaSO<sub>4</sub> · 2H<sub>2</sub>O
+  </div>
+
+  <div class="question" style="background: #f8fafc; border-left: 5px solid #3b82f6; padding: 15px; margin: 15px 0; border-radius: 4px;">
+    <strong>Q34: Why is Plaster of Paris written as CaSO<sub>4</sub> · ½H<sub>2</sub>O? How is it possible to have a half water molecule attached with CaSO<sub>4</sub>?</strong>
+  </div>
+  <div class="answer" style="background: #ecfdf5; border-left: 5px solid #10b981; padding: 15px; margin: 10px 0 25px 0; border-radius: 4px;">
+    <strong>Answer:</strong> It is not actually possible to have half a molecule of water. The formula CaSO<sub>4</sub> · ½H<sub>2</sub>O indicates the stoichiometry. It means that two formula units of CaSO<sub>4</sub> share one molecule of water of crystallization. The formula can also be written as (CaSO<sub>4</sub>)<sub>2</sub> · H<sub>2</sub>O.
+  </div>
+  
+  <div class="question" style="background: #f8fafc; border-left: 5px solid #3b82f6; padding: 15px; margin: 15px 0; border-radius: 4px;">
+    <strong>Q34a (NCERT Text Question): Write an equation to show the reaction between Plaster of Paris and water.</strong>
+  </div>
+  <div class="answer" style="background: #ecfdf5; border-left: 5px solid #10b981; padding: 15px; margin: 10px 0 25px 0; border-radius: 4px;">
+    <strong>Answer:</strong> CaSO<sub>4</sub> · ½H<sub>2</sub>O + 1½H<sub>2</sub>O → CaSO<sub>4</sub> · 2H<sub>2</sub>O
+  </div>
+
+  <div class="question" style="background: #f8fafc; border-left: 5px solid #3b82f6; padding: 15px; margin: 15px 0; border-radius: 4px;">
+    <strong>Q35: What is the colour of FeSO<sub>4</sub> · 7H<sub>2</sub>O crystals? How does this colour change upon heating? Give balanced chemical equation for the changes.</strong>
+  </div>
+  <div class="answer" style="background: #ecfdf5; border-left: 5px solid #10b981; padding: 15px; margin: 10px 0 25px 0; border-radius: 4px;">
+    <strong>Answer:</strong> The colour of FeSO<sub>4</sub> · 7H<sub>2</sub>O (green vitriol) is pale green. Upon heating, it loses its 7 molecules of water of crystallization and turns dirty white (anhydrous FeSO<sub>4</sub>). On strong heating, it further decomposes to give brown Fe<sub>2</sub>O<sub>3</sub> and suffocating gases SO<sub>2</sub> and SO<sub>3</sub>.<br>
+    FeSO<sub>4</sub> · 7H<sub>2</sub>O → <small>(Heat)</small> FeSO<sub>4</sub> + 7H<sub>2</sub>O<br>
+    2FeSO<sub>4</sub> → <small>(Strong Heat)</small> Fe<sub>2</sub>O<sub>3</sub> + SO<sub>2</sub> + SO<sub>3</sub>
+  </div>
+
+
+  <!-- NEW SECTION: EXHAUSTIVE QUESTION BANK & ASSERTION-REASONING -->
+  <h2 class="topic-heading" style="background: linear-gradient(90deg, #2563eb, #06b6d4); color: white; padding: 18px 25px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); margin-top: 50px;">TOPIC 7: EXHAUSTIVE QUESTION BANK (ASSERTION-REASON, MCQs, &amp; CASE-BASED)</h2>
+  
+  <div style="background: white; padding: 25px; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); margin-bottom: 30px;">
+    
+    <!-- SUBSECTION: ASSERTION & REASON -->
+    <h3 style="color: #1e3a8a; border-bottom: 2px solid #bfdbfe; padding-bottom: 8px;">7.1 Assertion &amp; Reason Questions</h3>
+    <p><em>Direction: In the following questions, a statement of Assertion (A) is followed by a statement of Reason (R). Choose the correct alternative:</em><br>
+    (a) Both A and R are true and R is the correct explanation of A.<br>
+    (b) Both A and R are true but R is not the correct explanation of A.<br>
+    (c) A is true but R is false.<br>
+    (d) A is false but R is true.</p>
+
+    <div class="question" style="background: #f8fafc; border-left: 5px solid #3b82f6; padding: 15px; margin: 15px 0; border-radius: 4px;">
+      <strong>Q36: Assertion (A):</strong> While dissolving an acid or base in water, the acids must always be added slowly to water with constant stirring.<br>
+      <strong>Reason (R):</strong> Dissolving an acid or a base in water is highly exothermic reaction.
+    </div>
+    <div class="answer" style="background: #ecfdf5; border-left: 5px solid #10b981; padding: 15px; margin: 10px 0 25px 0; border-radius: 4px;">
+      <strong>Answer:</strong> (a) Both A and R are true and R is the correct explanation of A.
+    </div>
+
+    <div class="question" style="background: #f8fafc; border-left: 5px solid #3b82f6; padding: 15px; margin: 15px 0; border-radius: 4px;">
+      <strong>Q37: Assertion (A):</strong> HCl produces hydronium ions (H<sub>3</sub>O<sup>+</sup>) and chloride ions (Cl<sup>-</sup>) in aqueous solution.<br>
+      <strong>Reason (R):</strong> In presence of water, bases give H<sup>+</sup> ions.
+    </div>
+    <div class="answer" style="background: #ecfdf5; border-left: 5px solid #10b981; padding: 15px; margin: 10px 0 25px 0; border-radius: 4px;">
+      <strong>Answer:</strong> (c) A is true but R is false. (Bases give OH<sup>-</sup> ions in water, not H<sup>+</sup> ions).
+    </div>
+
+    <div class="question" style="background: #f8fafc; border-left: 5px solid #3b82f6; padding: 15px; margin: 15px 0; border-radius: 4px;">
+      <strong>Q38: Assertion (A):</strong> When common salt is kept open, it absorbs moisture from the air.<br>
+      <strong>Reason (R):</strong> Common salt contains magnesium chloride.
+    </div>
+    <div class="answer" style="background: #ecfdf5; border-left: 5px solid #10b981; padding: 15px; margin: 10px 0 25px 0; border-radius: 4px;">
+      <strong>Answer:</strong> (a) Both A and R are true and R is the correct explanation of A. (Magnesium chloride present as an impurity in common salt is deliquescent and absorbs moisture).
+    </div>
+
+    <div class="question" style="background: #f8fafc; border-left: 5px solid #3b82f6; padding: 15px; margin: 15px 0; border-radius: 4px;">
+      <strong>Q39: Assertion (A):</strong> Baking soda creates acidity in the stomach.<br>
+      <strong>Reason (R):</strong> Baking soda is alkaline.
+    </div>
+    <div class="answer" style="background: #ecfdf5; border-left: 5px solid #10b981; padding: 15px; margin: 10px 0 25px 0; border-radius: 4px;">
+      <strong>Answer:</strong> (d) A is false but R is true. (Baking soda neutralizes acidity because it is alkaline; it does not create acidity).
+    </div>
+
+    <div class="question" style="background: #f8fafc; border-left: 5px solid #3b82f6; padding: 15px; margin: 15px 0; border-radius: 4px;">
+      <strong>Q40: Assertion (A):</strong> Plaster of Paris is used by doctors for setting fractured bones.<br>
+      <strong>Reason (R):</strong> When Plaster of Paris is mixed with water and applied around fractured limbs, it sets into a hard mass.
+    </div>
+    <div class="answer" style="background: #ecfdf5; border-left: 5px solid #10b981; padding: 15px; margin: 10px 0 25px 0; border-radius: 4px;">
+      <strong>Answer:</strong> (a) Both A and R are true and R is the correct explanation of A.
+    </div>
+
+    <div class="question" style="background: #f8fafc; border-left: 5px solid #3b82f6; padding: 15px; margin: 15px 0; border-radius: 4px;">
+      <strong>Q40a: Assertion (A):</strong> Phenolphthalein is an acid-base indicator.<br>
+      <strong>Reason (R):</strong> Phenolphthalein gives different colours in acidic and basic mediums.
+    </div>
+    <div class="answer" style="background: #ecfdf5; border-left: 5px solid #10b981; padding: 15px; margin: 10px 0 25px 0; border-radius: 4px;">
+      <strong>Answer:</strong> (a) Both A and R are true and R is the correct explanation of A.
+    </div>
+
+    <div class="question" style="background: #f8fafc; border-left: 5px solid #3b82f6; padding: 15px; margin: 15px 0; border-radius: 4px;">
+      <strong>Q40b: Assertion (A):</strong> Zinc reacts with sodium hydroxide to form sodium zincate and hydrogen gas.<br>
+      <strong>Reason (R):</strong> Zinc is an amphoteric metal.
+    </div>
+    <div class="answer" style="background: #ecfdf5; border-left: 5px solid #10b981; padding: 15px; margin: 10px 0 25px 0; border-radius: 4px;">
+      <strong>Answer:</strong> (a) Both A and R are true and R is the correct explanation of A.
+    </div>
+
+    <div class="question" style="background: #f8fafc; border-left: 5px solid #3b82f6; padding: 15px; margin: 15px 0; border-radius: 4px;">
+      <strong>Q40c: Assertion (A):</strong> HCl is a stronger acid than acetic acid.<br>
+      <strong>Reason (R):</strong> HCl completely ionizes in water to produce a higher concentration of H<sup>+</sup> ions.
+    </div>
+    <div class="answer" style="background: #ecfdf5; border-left: 5px solid #10b981; padding: 15px; margin: 10px 0 25px 0; border-radius: 4px;">
+      <strong>Answer:</strong> (a) Both A and R are true and R is the correct explanation of A.
+    </div>
+
+    <!-- SUBSECTION: MULTIPLE CHOICE QUESTIONS -->
+    <h3 style="color: #1e3a8a; border-bottom: 2px solid #bfdbfe; padding-bottom: 8px; margin-top: 30px;">7.2 Multiple Choice Questions (Exhaustive Selection)</h3>
+    
+    <div class="question" style="background: #f8fafc; border-left: 5px solid #3b82f6; padding: 15px; margin: 15px 0; border-radius: 4px;">
+      <strong>Q41: An aqueous solution turns red litmus solution blue. Excess addition of which of the following solution would reverse the change?</strong><br>
+      (a) Baking powder<br>
+      (b) Lime<br>
+      (c) Ammonium hydroxide solution<br>
+      (d) Hydrochloric acid
+    </div>
+    <div class="answer" style="background: #ecfdf5; border-left: 5px solid #10b981; padding: 15px; margin: 10px 0 25px 0; border-radius: 4px;">
+      <strong>Answer:</strong> (d) Hydrochloric acid. (The initial solution is basic. Adding excess acid reverses the pH, turning blue litmus red).
+    </div>
+
+    <div class="question" style="background: #f8fafc; border-left: 5px solid #3b82f6; padding: 15px; margin: 15px 0; border-radius: 4px;">
+      <strong>Q42: Which of the following is acidic in nature?</strong><br>
+      (a) Apple juice<br>
+      (b) Soap solution<br>
+      (c) Slaked lime<br>
+      (d) Lime
+    </div>
+    <div class="answer" style="background: #ecfdf5; border-left: 5px solid #10b981; padding: 15px; margin: 10px 0 25px 0; border-radius: 4px;">
+      <strong>Answer:</strong> (a) Apple juice (contains malic acid).
+    </div>
+
+    <div class="question" style="background: #f8fafc; border-left: 5px solid #3b82f6; padding: 15px; margin: 15px 0; border-radius: 4px;">
+      <strong>Q43: 10 mL of a solution of NaOH is found to be completely neutralised by 8 mL of a given solution of HCl. If we take 20 mL of the same solution of NaOH, the amount of HCl solution (the same solution as before) required to neutralise it will be:</strong><br>
+      (a) 4 mL<br>
+      (b) 8 mL<br>
+      (c) 12 mL<br>
+      (d) 16 mL
+    </div>
+    <div class="answer" style="background: #ecfdf5; border-left: 5px solid #10b981; padding: 15px; margin: 10px 0 25px 0; border-radius: 4px;">
+      <strong>Answer:</strong> (d) 16 mL. (Proportional calculation: 20 × (8/10) = 16).
+    </div>
+
+    <div class="question" style="background: #f8fafc; border-left: 5px solid #3b82f6; padding: 15px; margin: 15px 0; border-radius: 4px;">
+      <strong>Q44: What is the term for the positive and negative ions of a compound breaking apart in solution?</strong><br>
+      (a) Conglomeration<br>
+      (b) Oxidation<br>
+      (c) Dissociation<br>
+      (d) Neutralization
+    </div>
+    <div class="answer" style="background: #ecfdf5; border-left: 5px solid #10b981; padding: 15px; margin: 10px 0 25px 0; border-radius: 4px;">
+      <strong>Answer:</strong> (c) Dissociation (or Ionization).
+    </div>
+
+    <div class="question" style="background: #f8fafc; border-left: 5px solid #3b82f6; padding: 15px; margin: 15px 0; border-radius: 4px;">
+      <strong>Q45: A sample of soil is mixed with water and allowed to settle. The clear supernatant solution turns the pH paper yellowish-orange. Which of the following would change the colour of this pH paper to greenish-blue?</strong><br>
+      (a) Lemon juice<br>
+      (b) Vinegar<br>
+      (c) Common salt<br>
+      (d) An antacid
+    </div>
+    <div class="answer" style="background: #ecfdf5; border-left: 5px solid #10b981; padding: 15px; margin: 10px 0 25px 0; border-radius: 4px;">
+      <strong>Answer:</strong> (d) An antacid. (Yellowish-orange indicates acidic soil. Greenish-blue indicates basic. So a base/antacid is needed).
+    </div>
+    
+    <div class="question" style="background: #f8fafc; border-left: 5px solid #3b82f6; padding: 15px; margin: 15px 0; border-radius: 4px;">
+      <strong>Q46: In an attempt to demonstrate electrical conductivity through an electrolyte, a student sets up an apparatus with a beaker, two nails, a 6V battery, and a bulb. Which among the following statement(s) is (are) correct when dilute NaOH solution is used?</strong><br>
+      (i) Bulb will not glow because electrolyte is not acidic.<br>
+      (ii) Bulb will glow because NaOH is a strong base and furnishes ions for conduction.<br>
+      (iii) Bulb will not glow because circuit is incomplete.<br>
+      (iv) Bulb will not glow because it depends upon the type of electrolytic solution.<br>
+      (a) (i) and (iii)<br>
+      (b) (ii) and (iv)<br>
+      (c) (ii) only<br>
+      (d) (iv) only
+    </div>
+    <div class="answer" style="background: #ecfdf5; border-left: 5px solid #10b981; padding: 15px; margin: 10px 0 25px 0; border-radius: 4px;">
+      <strong>Answer:</strong> (c) (ii) only. (NaOH is a strong base that dissociates completely into Na<sup>+</sup> and OH<sup>-</sup> ions, making it a strong electrolyte).
+    </div>
+
+    <!-- NEW ADDITIONS: MORE EXHAUSTIVE QUESTIONS -->
+    <div class="question" style="background: #f8fafc; border-left: 5px solid #3b82f6; padding: 15px; margin: 15px 0; border-radius: 4px;">
+      <strong>Q47: Match the chemical substances given in Column I with their appropriate application given in Column II.<br>
+      Column I:<br>
+      (A) Bleaching powder<br>
+      (B) Baking soda<br>
+      (C) Washing soda<br>
+      (D) Sodium chloride<br>
+      Column II:<br>
+      (1) Preparation of glass<br>
+      (2) Production of H<sub>2</sub> and Cl<sub>2</sub><br>
+      (3) Decolourization<br>
+      (4) Antacid</strong>
+    </div>
+    <div class="answer" style="background: #ecfdf5; border-left: 5px solid #10b981; padding: 15px; margin: 10px 0 25px 0; border-radius: 4px;">
+      <strong>Answer:</strong> (A)-(3), (B)-(4), (C)-(1), (D)-(2).
+    </div>
+
+    <div class="question" style="background: #f8fafc; border-left: 5px solid #3b82f6; padding: 15px; margin: 15px 0; border-radius: 4px;">
+      <strong>Q48: State True or False: During a neutralization reaction, heat is always evolved.</strong>
+    </div>
+    <div class="answer" style="background: #ecfdf5; border-left: 5px solid #10b981; padding: 15px; margin: 10px 0 25px 0; border-radius: 4px;">
+      <strong>Answer:</strong> True. Neutralization reactions are universally exothermic.
+    </div>
+
+    <div class="question" style="background: #f8fafc; border-left: 5px solid #3b82f6; padding: 15px; margin: 15px 0; border-radius: 4px;">
+      <strong>Q49: Why does not hydrogen gas evolve when a metal reacts with nitric acid (HNO<sub>3</sub>)?</strong>
+    </div>
+    <div class="answer" style="background: #ecfdf5; border-left: 5px solid #10b981; padding: 15px; margin: 10px 0 25px 0; border-radius: 4px;">
+      <strong>Answer:</strong> (HOTS Question) Hydrogen gas is generally not evolved because Nitric Acid (HNO<sub>3</sub>) is a strong oxidizing agent. It oxidizes the H<sub>2</sub> produced to water (H<sub>2</sub>O) and itself gets reduced to any of the nitrogen oxides (N<sub>2</sub>O, NO, NO<sub>2</sub>). <em>(Exception: Magnesium and Manganese react with very dilute HNO<sub>3</sub> to evolve H<sub>2</sub> gas).</em>
+    </div>
+
+    <div class="question" style="background: #f8fafc; border-left: 5px solid #3b82f6; padding: 15px; margin: 15px 0; border-radius: 4px;">
+      <strong>Q50: Which of the following statements is true for acids?</strong><br>
+      (a) Bitter and change red litmus to blue<br>
+      (b) Sour and change red litmus to blue<br>
+      (c) Sour and change blue litmus to red<br>
+      (d) Bitter and change blue litmus to red
+    </div>
+    <div class="answer" style="background: #ecfdf5; border-left: 5px solid #10b981; padding: 15px; margin: 10px 0 25px 0; border-radius: 4px;">
+      <strong>Answer:</strong> (c) Sour and change blue litmus to red
+    </div>
+
+    <div class="question" style="background: #f8fafc; border-left: 5px solid #3b82f6; padding: 15px; margin: 15px 0; border-radius: 4px;">
+      <strong>Q51: Calcium phosphate is present in tooth enamel. Its nature is:</strong><br>
+      (a) Basic<br>
+      (b) Acidic<br>
+      (c) Neutral<br>
+      (d) Amphoteric
+    </div>
+    <div class="answer" style="background: #ecfdf5; border-left: 5px solid #10b981; padding: 15px; margin: 10px 0 25px 0; border-radius: 4px;">
+      <strong>Answer:</strong> (a) Basic. (It reacts with acids produced by bacteria).
+    </div>
+    
+    <div class="question" style="background: #f8fafc; border-left: 5px solid #3b82f6; padding: 15px; margin: 15px 0; border-radius: 4px;">
+      <strong>Q52: Write word equations and then balanced equations for the reaction taking place when:<br>
+      (a) dilute sulphuric acid reacts with zinc granules.<br>
+      (b) dilute hydrochloric acid reacts with magnesium ribbon.<br>
+      (c) dilute sulphuric acid reacts with aluminium powder.<br>
+      (d) dilute hydrochloric acid reacts with iron filings.</strong>
+    </div>
+    <div class="answer" style="background: #ecfdf5; border-left: 5px solid #10b981; padding: 15px; margin: 10px 0 25px 0; border-radius: 4px;">
+      <strong>Answer:</strong><br>
+      (a) Zinc + Sulphuric acid → Zinc sulphate + Hydrogen gas<br>
+          Zn(s) + H<sub>2</sub>SO<sub>4</sub>(aq) → ZnSO<sub>4</sub>(aq) + H<sub>2</sub>(g)<br><br>
+      (b) Magnesium + Hydrochloric acid → Magnesium chloride + Hydrogen gas<br>
+          Mg(s) + 2HCl(aq) → MgCl<sub>2</sub>(aq) + H<sub>2</sub>(g)<br><br>
+      (c) Aluminium + Sulphuric acid → Aluminium sulphate + Hydrogen gas<br>
+          2Al(s) + 3H<sub>2</sub>SO<sub>4</sub>(aq) → Al<sub>2</sub>(SO<sub>4</sub>)<sub>3</sub>(aq) + 3H<sub>2</sub>(g)<br><br>
+      (d) Iron + Hydrochloric acid → Iron (II) chloride + Hydrogen gas<br>
+          Fe(s) + 2HCl(aq) → FeCl<sub>2</sub>(aq) + H<sub>2</sub>(g)
+    </div>
+
+    <!-- SUBSECTION: COMPETENCY / CASE-BASED QUESTIONS -->
+    <h3 style="color: #1e3a8a; border-bottom: 2px solid #bfdbfe; padding-bottom: 8px; margin-top: 30px;">7.3 Competency / Case-Based Questions</h3>
+
+    <div style="background: #f1f5f9; padding: 20px; border-left: 5px solid #475569; margin: 20px 0; border-radius: 4px;">
+      <h4 style="margin-top: 0;">Case Study 1: Tooth Decay and pH</h4>
+      <p>Tooth enamel is made up of calcium phosphate, which is the hardest substance in the body. It does not dissolve in water, but is corroded when the pH in the mouth is below 5.5. Bacteria present in the mouth produce acids by degradation of sugar and food particles remaining in the mouth after eating. The best way to prevent this is to clean the mouth after eating food. Using toothpastes, which are generally basic, for cleaning the teeth can neutralise the excess acid and prevent tooth decay.</p>
+      
+      <div class="question" style="background: #ffffff; padding: 10px; margin: 10px 0; border: 1px solid #cbd5e1;">
+        <strong>Q53: Which acid is primarily responsible for the corrosion of tooth enamel?</strong><br>
+        (a) Hydrochloric acid<br>
+        (b) Lactic acid / Organic acids produced by bacteria<br>
+        (c) Sulfuric acid<br>
+        (d) Nitric acid
+      </div>
+      <div class="answer" style="background: #ecfdf5; padding: 10px; margin: 5px 0; border: 1px solid #a7f3d0;">
+        <strong>Answer:</strong> (b) Organic acids produced by bacterial degradation of sugar.
+      </div>
+
+      <div class="question" style="background: #ffffff; padding: 10px; margin: 10px 0; border: 1px solid #cbd5e1;">
+        <strong>Q54: The nature of toothpaste is generally:</strong><br>
+        (a) Acidic<br>
+        (b) Basic<br>
+        (c) Neutral<br>
+        (d) Amphoteric
+      </div>
+      <div class="answer" style="background: #ecfdf5; padding: 10px; margin: 5px 0; border: 1px solid #a7f3d0;">
+        <strong>Answer:</strong> (b) Basic.
+      </div>
+    </div>
+
+    <div style="background: #f1f5f9; padding: 20px; border-left: 5px solid #475569; margin: 20px 0; border-radius: 4px;">
+      <h4 style="margin-top: 0;">Case Study 2: Chlor-Alkali Process</h4>
+      <p>When electricity is passed through an aqueous solution of sodium chloride (brine), it decomposes to form sodium hydroxide. The process is called the chlor-alkali process because of the products formed– chlor for chlorine and alkali for sodium hydroxide. Chlorine gas is given off at the anode, and hydrogen gas at the cathode. Sodium hydroxide solution is formed near the cathode.</p>
+      
+      <div class="question" style="background: #ffffff; padding: 10px; margin: 10px 0; border: 1px solid #cbd5e1;">
+        <strong>Q55: Write the balanced chemical equation for the Chlor-Alkali process.</strong>
+      </div>
+      <div class="answer" style="background: #ecfdf5; padding: 10px; margin: 5px 0; border: 1px solid #a7f3d0;">
+        <strong>Answer:</strong> 2NaCl(aq) + 2H<sub>2</sub>O(l) → <small>(Electricity)</small> 2NaOH(aq) + Cl<sub>2</sub>(g) + H<sub>2</sub>(g)
+      </div>
+
+      <div class="question" style="background: #ffffff; padding: 10px; margin: 10px 0; border: 1px solid #cbd5e1;">
+        <strong>Q56: Identify the gases liberated at the anode and cathode respectively.</strong>
+      </div>
+      <div class="answer" style="background: #ecfdf5; padding: 10px; margin: 5px 0; border: 1px solid #a7f3d0;">
+        <strong>Answer:</strong> Anode (+): Chlorine gas (Cl<sub>2</sub>). Cathode (-): Hydrogen gas (H<sub>2</sub>).
+      </div>
+    </div>
+
+    <div style="background: #f1f5f9; padding: 20px; border-left: 5px solid #475569; margin: 20px 0; border-radius: 4px;">
+      <h4 style="margin-top: 0;">Case Study 3: Hydrated Salts</h4>
+      <p>A student took a few crystals of copper sulphate in a dry boiling tube and heated them. The colour of the crystals changed and water droplets appeared on the cooler parts of the boiling tube. Upon adding a few drops of water, the original colour returned.</p>
+      
+      <div class="question" style="background: #ffffff; padding: 10px; margin: 10px 0; border: 1px solid #cbd5e1;">
+        <strong>Q57: What was the original colour of the crystals and what did it change to?</strong>
+      </div>
+      <div class="answer" style="background: #ecfdf5; padding: 10px; margin: 5px 0; border: 1px solid #a7f3d0;">
+        <strong>Answer:</strong> Original colour: Blue. Changed to: White.
+      </div>
+
+      <div class="question" style="background: #ffffff; padding: 10px; margin: 10px 0; border: 1px solid #cbd5e1;">
+        <strong>Q58: Write the formula of the compound before and after heating.</strong>
+      </div>
+      <div class="answer" style="background: #ecfdf5; padding: 10px; margin: 5px 0; border: 1px solid #a7f3d0;">
+        <strong>Answer:</strong> Before heating: CuSO<sub>4</sub> · 5H<sub>2</sub>O. After heating: CuSO<sub>4</sub>.
+      </div>
+    </div>
+
+    <div style="background: #f1f5f9; padding: 20px; border-left: 5px solid #475569; margin: 20px 0; border-radius: 4px;">
+      <h4 style="margin-top: 0;">Case Study 4: The Mystery Compound</h4>
+      <p>A white powdery substance (X) is widely used in the kitchen to make cakes soft and spongy. It is also an active ingredient in antacids. When heated, it produces a gas (Y) which turns limewater milky, and leaves behind a bitter tasting solid (Z).</p>
+      
+      <div class="question" style="background: #ffffff; padding: 10px; margin: 10px 0; border: 1px solid #cbd5e1;">
+        <strong>Q59: Identify X, Y, and Z.</strong>
+      </div>
+      <div class="answer" style="background: #ecfdf5; padding: 10px; margin: 5px 0; border: 1px solid #a7f3d0;">
+        <strong>Answer:</strong> X = Baking Soda (Sodium Hydrogencarbonate, NaHCO<sub>3</sub>).<br>Y = Carbon dioxide (CO<sub>2</sub>).<br>Z = Sodium Carbonate (Na<sub>2</sub>CO<sub>3</sub>).
+      </div>
+
+      <div class="question" style="background: #ffffff; padding: 10px; margin: 10px 0; border: 1px solid #cbd5e1;">
+        <strong>Q60: How does the addition of tartaric acid to X improve the quality of cakes?</strong>
+      </div>
+      <div class="answer" style="background: #ecfdf5; padding: 10px; margin: 5px 0; border: 1px solid #a7f3d0;">
+        <strong>Answer:</strong> Tartaric acid neutralizes the bitter-tasting sodium carbonate (Z) produced upon heating, forming a pleasant-tasting sodium tartrate salt.
+      </div>
+    </div>
+
+  </div>
+</div>
+    </div>
+  </div>
+</body>
+</html>
